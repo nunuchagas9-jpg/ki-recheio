@@ -1,535 +1,574 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17100e">
-<meta name="description" content="Monte sua encomenda de salgadinhos fritos na hora com a KI-RECHEIO.">
-<title>KI-RECHEIO | Encomenda de salgadinhos</title>
+<meta name="theme-color" content="#e5232e">
+<title>KI-RECHEIO | Pastelaria e Lanchonete</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  font-family:'DM Sans',sans-serif;
-  color:#fff5e9;
-  background:#17100e;
-  font-synthesis:none;
-  text-rendering:optimizeLegibility;
-  --orange:#ff8a24;
-  --yellow:#ffd43b;
-  --red:#e94335;
-  --cream:#fff0d8;
-  --muted:#c2afa1;
-  --panel:#241714;
-  --line:#573126;
+  --red: #e5232e;
+  --red-dark: #bd1823;
+  --yellow: #ffc928;
+  --white: #ffffff;
+  --black: #222222;
+  --gray: #666666;
+  --light: #f7f7f7;
+  --border: #e9e9e9;
 }
 
-* {box-sizing:border-box}
+* {
+  box-sizing: border-box;
+}
 
 body {
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% -10%,#6b2818 0,transparent 42%),
-    radial-gradient(ellipse at 100% 40%,#35170f 0,transparent 35%),
-    #17100e;
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--black);
 }
 
-a {color:inherit}
+button, input, select, textarea {
+  font: inherit;
+}
 
 .top {
-  max-width:1050px;
-  margin:auto;
-  padding:18px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  border-bottom:1px solid #633522;
+  background: var(--red);
+  color: white;
+  padding: 17px 20px;
 }
 
-.brand-copy {
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  font-size:14px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  color:var(--cream);
+.top-inner {
+  max-width: 950px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
-.brand-copy strong {
-  font-size:30px;
-  line-height:1.1;
-  letter-spacing:2px;
-  color:var(--yellow);
+.brand small {
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+}
+
+.brand strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: 1px;
 }
 
 .whats-link {
-  font-size:15px;
-  text-decoration:none;
-  border:1px solid #299b58;
-  border-radius:30px;
-  padding:11px 16px;
-  color:#fff;
-  background:#167a42;
-  white-space:nowrap;
-  font-weight:700;
+  background: white;
+  color: var(--red);
+  padding: 11px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 main {
-  max-width:850px;
-  margin:auto;
-  padding:0 18px 55px;
+  max-width: 850px;
+  margin: auto;
+  padding: 0 17px 45px;
 }
 
 .hero {
-  text-align:center;
-  padding:48px 12px 34px;
+  padding: 36px 8px 27px;
+  text-align: center;
 }
 
-.eyebrow {
-  color:var(--yellow);
-  letter-spacing:3px;
-  font-size:14px;
-  font-weight:800;
+.hero-label {
+  display: inline-block;
+  background: #fff3c9;
+  color: #805c00;
+  border-radius: 30px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
 .hero h1 {
-  font-size:clamp(38px,8vw,62px);
-  line-height:1.02;
-  margin:12px 0;
-  font-weight:800;
-  letter-spacing:-2px;
-  color:#fff5e9;
+  font-size: clamp(30px, 6vw, 43px);
+  line-height: 1.12;
+  margin: 15px 0 9px;
+  letter-spacing: -1.3px;
 }
 
-.hero h1 em {
-  font-family:'Playfair Display',serif;
-  color:var(--orange);
+.hero h1 span {
+  color: var(--red);
 }
 
-.hero-sub {
-  color:#e6cbbb;
-  font-size:18px;
+.hero p {
+  margin: 0;
+  color: var(--gray);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.hero-tags {
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:22px;
+.hero-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--yellow);
+  padding: 10px 17px;
+  border-radius: 8px;
+  margin-top: 19px;
+  color: #332600;
+  font-weight: 800;
 }
 
-.hero-tags span {
-  font-size:14px;
-  color:var(--yellow);
-  border:1px solid #8d4825;
-  border-radius:20px;
-  padding:9px 14px;
-  background:#321b13;
+.hero-price strong {
+  font-size: 21px;
 }
 
 .panel {
-  background:linear-gradient(145deg,#321d17,#211512);
-  border:1px solid #75402b;
-  border-radius:17px;
-  padding:22px;
-  margin:16px 0;
-  box-shadow:0 12px 35px #0007;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 21px;
+  margin: 15px 0;
+  background: white;
 }
 
 .section-heading {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin-bottom:18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.section-heading>span {
-  font-size:14px;
-  font-weight:800;
-  color:#21100b;
-  background:linear-gradient(135deg,var(--yellow),var(--orange));
-  width:38px;
-  height:38px;
-  border-radius:10px;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
+.section-number {
+  background: var(--red);
+  color: white;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
 .section-heading h2 {
-  font-size:24px;
-  margin:0 0 3px;
-  color:var(--yellow);
+  font-size: 21px;
+  margin: 0;
 }
 
 .section-heading p {
-  font-size:15px;
-  color:var(--muted);
-  margin:0;
+  font-size: 13px;
+  color: var(--gray);
+  margin: 3px 0 0;
 }
 
 .notice {
-  background:#51251b;
-  border:1px solid #b34d29;
-  color:#ffe2a1;
-  border-radius:10px;
-  padding:13px;
-  font-size:15px;
-  margin-bottom:13px;
-  line-height:1.5;
+  background: #fff8df;
+  color: #644b00;
+  border: 1px solid #f4dfa0;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 14px;
 }
 
 .flavors {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
 }
 
 .flavor-row {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  min-width:0;
-  background:#1a100e;
-  border:1px solid #573126;
-  border-radius:10px;
-  padding:11px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 9px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 .flavor-name {
-  font-size:17px;
-  font-weight:700;
-  flex:1;
-  color:#fff0df;
+  font-size: 15px;
+  font-weight: 700;
+  flex: 1;
 }
 
 .qty-control {
-  display:flex;
-  align-items:center;
-  gap:4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .qty-control button {
-  width:36px;
-  height:38px;
-  border:1px solid #d66a24;
-  background:linear-gradient(145deg,#a93623,#e66b22);
-  color:#fff;
-  border-radius:7px;
-  font-size:23px;
-  font-weight:800;
-  cursor:pointer;
+  width: 33px;
+  height: 35px;
+  border: none;
+  border-radius: 7px;
+  background: var(--red);
+  color: white;
+  font-size: 21px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qty-control button:active {
+  background: var(--red-dark);
 }
 
 .qty-control input {
-  width:48px;
-  text-align:center;
-  background:#30201a;
-  border:1px solid #87502f;
-  color:#fff;
-  border-radius:6px;
-  padding:8px 0;
-  font-weight:700;
-  font-size:16px;
-  appearance:textfield;
+  width: 42px;
+  height: 35px;
+  text-align: center;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  background: #fafafa;
+  color: var(--black);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 3px;
+  appearance: textfield;
 }
 
 .qty-control input::-webkit-inner-spin-button {
-  appearance:none;
+  appearance: none;
 }
 
 .quantity-summary {
-  margin-top:16px;
-  padding:15px 16px;
-  border:1px solid #d46b24;
-  background:linear-gradient(120deg,#51251b,#352015);
-  border-radius:12px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-
-.quantity-summary div {
-  display:flex;
-  flex-direction:column;
-  gap:3px;
+  background: #fff8df;
+  border: 1px solid #f2dfa0;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
 .quantity-summary small {
-  font-size:12px;
-  letter-spacing:1px;
-  color:#ffd78a;
+  display: block;
+  color: #735600;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .7px;
 }
 
 .quantity-summary strong {
-  font-size:34px;
-  color:var(--yellow);
+  display: block;
+  font-size: 30px;
+  color: var(--red);
+  margin-top: 2px;
 }
 
 .quantity-summary p {
-  font-size:14px;
-  color:#ffe2c6;
-  text-align:right;
+  font-size: 13px;
+  color: #6c5721;
+  text-align: right;
+  max-width: 50%;
+  line-height: 1.4;
 }
 
 .price-display {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-top:12px;
-  padding:14px 16px;
-  background:#261b10;
-  border:1px solid #a66b22;
-  border-radius:12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--red);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 11px;
 }
 
 .price-display span {
-  font-size:15px;
-  color:#ffe4b5;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .price-display strong {
-  color:var(--yellow);
-  font-size:25px;
+  font-size: 24px;
+  color: var(--yellow);
 }
 
-.price-note,.helper {
-  font-size:14px;
-  line-height:1.5;
-  color:var(--muted);
-  margin:12px 0 0;
+.helper, .price-note {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 11px 0 0;
 }
 
 .fields {
-  display:grid;
-  gap:14px;
+  display: grid;
+  gap: 14px;
 }
 
 .fields.two {
-  grid-template-columns:1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 }
 
 label {
-  font-size:15px;
-  color:#ffebd9;
-  font-weight:600;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-input,select,textarea {font:inherit}
-
-.fields input,.fields select,.observations textarea {
-  display:block;
-  width:100%;
-  margin-top:7px;
-  background:#170f0d;
-  border:1px solid #704432;
-  border-radius:8px;
-  color:#fff;
-  padding:14px;
-  font-size:16px;
-  outline:none;
+.fields input,
+.fields select,
+.observations textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: white;
+  padding: 13px;
+  color: var(--black);
+  outline: none;
+  font-size: 15px;
 }
 
-.fields input:focus,.fields select:focus,textarea:focus {
-  border-color:var(--yellow);
-  box-shadow:0 0 0 2px #ffd43b22;
+.fields input:focus,
+.fields select:focus,
+.observations textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px #e5232e18;
 }
 
-input[type=date],input[type=time] {color-scheme:dark}
+input[type="date"],
+input[type="time"] {
+  color-scheme: light;
+}
 
 .choice-row {
-  display:flex;
-  gap:10px;
-  margin-bottom:14px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .choice {
-  flex:1;
-  cursor:pointer;
+  flex: 1;
+  cursor: pointer;
 }
 
 .choice input {
-  position:absolute;
-  opacity:0;
+  position: absolute;
+  opacity: 0;
 }
 
 .choice span {
-  display:block;
-  text-align:center;
-  padding:15px 10px;
-  border:1px solid #704432;
-  border-radius:10px;
-  background:#1a100e;
-  font-size:16px;
-  color:#ffe8d4;
+  display: block;
+  text-align: center;
+  padding: 13px 9px;
+  border: 1px solid #dddddd;
+  border-radius: 9px;
+  background: #fafafa;
+  color: var(--black);
+  font-size: 14px;
 }
 
-.choice input:checked+span {
-  border-color:var(--yellow);
-  background:#593019;
-  color:var(--yellow);
-  box-shadow:inset 0 0 0 1px var(--yellow);
+.choice input:checked + span {
+  border: 2px solid var(--red);
+  background: #fff1f1;
+  color: var(--red-dark);
+  font-weight: 800;
 }
 
-.choice b {margin-left:5px}
+.compact .choice span {
+  padding: 10px;
+}
 
-.compact .choice span {padding:12px}
-
-.full {grid-column:1/-1}
+.full {
+  grid-column: 1 / -1;
+}
 
 .observations {
-  display:block;
-  margin-top:16px;
+  display: block;
+  margin-top: 15px;
 }
 
-.observations textarea {resize:vertical}
+.observations textarea {
+  resize: vertical;
+}
 
-.hidden {display:none!important}
-
-.confirm-panel {
-  border-color:#b85b2b;
-  background:linear-gradient(145deg,#382017,#211512);
+.hidden {
+  display: none !important;
 }
 
 .review {
-  background:#180f0d;
-  border:1px solid #704432;
-  border-radius:10px;
-  padding:14px;
-  font-size:15px;
-  color:#ffead8;
+  border: 1px solid var(--border);
+  background: #fafafa;
+  border-radius: 9px;
+  padding: 14px;
+  font-size: 14px;
 }
 
 .review-row {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:9px 0;
-  border-bottom:1px solid #493026;
-  font-size:15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eeeeee;
 }
 
-.review-row span {color:#c9a995}
+.review-row span {
+  color: var(--gray);
+}
 
-.review-row b {text-align:right}
+.review-row b {
+  text-align: right;
+}
 
 .review-items {
-  padding:9px 0;
-  display:grid;
-  gap:8px;
+  padding: 10px 0;
+  display: grid;
+  gap: 8px;
 }
 
 .review-items div {
-  display:flex;
-  justify-content:space-between;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.review-total {
-  border-top:1px solid #a45c28;
-  padding-top:12px;
-  display:flex;
-  justify-content:space-between;
-  color:var(--yellow);
-  font-weight:800;
-}
-
+.review-total,
 .review-price {
-  margin-top:12px;
-  padding-top:12px;
-  border-top:1px solid #704432;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  color:#ffe6c6;
-  font-weight:700;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  margin-top: 9px;
+  border-top: 1px solid #dddddd;
+  font-weight: 800;
+}
+
+.review-total strong,
+.review-price strong {
+  color: var(--red);
 }
 
 .review-price strong {
-  color:var(--yellow);
-  font-size:20px;
+  font-size: 20px;
 }
 
 .primary {
-  width:100%;
-  border:0;
-  border-radius:10px;
-  margin-top:17px;
-  padding:18px;
-  background:linear-gradient(110deg,#e94335,#ff8a24,#ffd43b);
-  color:#24100a;
-  font-weight:800;
-  font-size:17px;
-  cursor:pointer;
-  box-shadow:0 6px 20px #e9433533;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 9px;
+  margin-top: 17px;
+  background: var(--red);
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
-.primary span {
-  font-size:20px;
-  margin-left:7px;
+.primary:hover {
+  background: var(--red-dark);
 }
 
 .confirm-warning {
-  text-align:center;
-  color:#ffd78a;
-  font-size:14px;
-  line-height:1.5;
-  margin:13px 0 0;
+  color: #806000;
+  background: #fff8df;
+  border-radius: 8px;
+  padding: 11px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 13px 0 0;
 }
 
 footer {
-  text-align:center;
-  border-top:1px solid #633522;
-  padding:27px 18px 35px;
-  color:#c9afa0;
-  font-size:14px;
-  line-height:1.7;
+  background: #fff5f2;
+  border-top: 1px solid #f1d8d3;
+  text-align: center;
+  padding: 26px 17px;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 footer strong {
-  font-size:23px;
-  color:var(--yellow);
-  letter-spacing:2px;
+  color: var(--red);
+  font-size: 23px;
+  letter-spacing: 1px;
 }
 
-footer p {margin:5px}
+footer p {
+  margin: 5px 0;
+}
 
 footer a {
-  color:#75e39b;
-  text-decoration:none;
-  font-weight:700;
+  color: var(--red);
+  font-weight: 800;
+  text-decoration: none;
 }
 
 footer small {
-  display:block;
-  max-width:600px;
-  margin:10px auto 0;
-  color:#ad9588;
-  font-size:13px;
+  display: block;
+  max-width: 580px;
+  margin: 10px auto 0;
+  color: #777;
+  font-size: 12px;
 }
 
 @media(max-width:620px) {
-  .top {padding:12px 14px}
-  .brand-copy {font-size:12px;letter-spacing:1px}
-  .brand-copy strong {font-size:26px}
-  .whats-link {font-size:13px;padding:9px 11px}
-  .hero {padding:36px 6px 25px}
-  .panel {padding:17px 13px}
-  .flavors {grid-template-columns:1fr}
-  .flavor-row {padding:11px 10px}
-  .flavor-name {font-size:17px}
-  .fields.two {grid-template-columns:1fr}
-  .full {grid-column:auto}
-  .quantity-summary {align-items:flex-start}
-  .quantity-summary p {max-width:52%}
-  .section-heading h2 {font-size:21px}
-  .price-display strong {font-size:22px}
+  .top {
+    padding: 14px;
+  }
+
+  .brand strong {
+    font-size: 26px;
+  }
+
+  .whats-link {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  main {
+    padding: 0 12px 35px;
+  }
+
+  .hero {
+    padding: 30px 5px 23px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .panel {
+    padding: 16px 12px;
+  }
+
+  .flavors {
+    grid-template-columns: 1fr;
+  }
+
+  .fields.two {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+
+  .flavor-name {
+    font-size: 15px;
+  }
 }
 </style>
 </head>
@@ -542,340 +581,346 @@ const WHATSAPP = '5537998574472';
 const PRICE_PER_HUNDRED = 95;
 
 const flavors = [
-  ['Pastel de queijo'],
-  ['Pastel de presunto'],
-  ['Pastel de carne'],
-  ['Pastel de frango'],
-  ['Coxinha'],
-  ['Empadinha'],
-  ['Quibe'],
-  ['Bolinha de queijo'],
-  ['Bolinha de presunto'],
-  ['Bolinha de queijo com milho']
+  'Pastel de queijo',
+  'Pastel de presunto',
+  'Pastel de carne',
+  'Pastel de frango',
+  'Coxinha',
+  'Empadinha',
+  'Quibe',
+  'Bolinha de queijo',
+  'Bolinha de presunto',
+  'Bolinha de queijo com milho'
 ];
 
 const money = value => value.toLocaleString('pt-BR', {
-  style:'currency',
-  currency:'BRL'
+  style: 'currency',
+  currency: 'BRL'
 });
 
 const app = document.querySelector('#app');
 const today = new Date();
-
-const localDate = d => {
-  const copy = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
-  return copy.toISOString().slice(0,10);
-};
-
 const maxDate = new Date(today);
 maxDate.setDate(maxDate.getDate() + 3);
 
+const localDate = date => {
+  const copy = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return copy.toISOString().slice(0, 10);
+};
+
 app.innerHTML = `
 <header class="top">
-  <div class="brand-copy">
-    <span>PASTELARIA E LANCHONETE</span>
-    <strong>KI-RECHEIO</strong>
+  <div class="top-inner">
+    <div class="brand">
+      <small>PASTELARIA E LANCHONETE</small>
+      <strong>KI-RECHEIO</strong>
+    </div>
+    <a class="whats-link" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noreferrer">
+      Fale conosco
+    </a>
   </div>
-  <a class="whats-link" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noreferrer">Fale conosco</a>
 </header>
 
 <main>
-<section class="hero">
-  <p class="eyebrow">ENCOMENDAS ESPECIAIS</p>
-  <h1>Monte seu cento<br><em>do seu jeito!</em></h1>
-  <p class="hero-sub">Salgadinhos pequenos, fritos na hora e prontos para servir.</p>
-  <div class="hero-tags">
-    <span>Fritos na hora</span>
-    <span>Em caixas próprias</span>
-  </div>
-</section>
-
-<section class="panel">
-  <div class="section-heading">
-    <span>01</span>
-    <div>
-      <h2>Escolha seus sabores</h2>
-      <p>Todos juntos, do jeitinho que você gosta.</p>
+  <section class="hero">
+    <span class="hero-label">ENCOMENDAS</span>
+    <h1>Monte seu cento<br><span>do seu jeito!</span></h1>
+    <p>Escolha seus sabores favoritos.<br>Fritos na hora e prontos para servir.</p>
+    <div class="hero-price">
+      <span>O cento</span>
+      <strong>R$ 95,00</strong>
     </div>
-  </div>
+  </section>
 
-  <div class="notice">
-    Mínimo de 100 unidades · mínimo de 10 por sabor · pedidos até 300 unidades pelo catálogo.
-  </div>
-
-  <div id="flavors" class="flavors"></div>
-
-  <div class="quantity-summary">
-    <div>
-      <small>TOTAL DE SALGADINHOS</small>
-      <strong id="total-count">0</strong>
-    </div>
-    <p id="quantity-help">Escolha as quantidades em grupos de 10.</p>
-  </div>
-
-  <div class="price-display">
-    <span>Valor do pedido</span>
-    <strong id="price-total">R$ 0,00</strong>
-  </div>
-
-  <p class="price-note">
-    Cento por R$ 95,00. O valor é calculado conforme a quantidade escolhida. Acima de 300 unidades, faça sua encomenda diretamente por ligação ou WhatsApp.
-  </p>
-</section>
-
-<form id="order-form" class="order-form">
-
-<section class="panel">
-  <div class="section-heading">
-    <span>02</span>
-    <div>
-      <h2>Seus dados</h2>
-      <p>Como podemos identificar sua encomenda?</p>
-    </div>
-  </div>
-
-  <div class="fields two">
-    <label>Nome do cliente *
-      <input name="name" required placeholder="Seu nome completo">
-    </label>
-
-    <label>Telefone / WhatsApp *
-      <input name="phone" required inputmode="tel" placeholder="(37) 99999-9999">
-    </label>
-
-    <label>Data da encomenda *
-      <input name="date" type="date" required min="${localDate(today)}" max="${localDate(maxDate)}">
-    </label>
-
-    <label>Horário desejado *
-      <input name="time" type="time" required>
-    </label>
-  </div>
-
-  <p class="helper">
-    As encomendas pelo catálogo devem ser agendadas para hoje ou para os próximos 3 dias, conforme disponibilidade da loja.
-  </p>
-</section>
-
-<section class="panel">
-  <div class="section-heading">
-    <span>03</span>
-    <div>
-      <h2>Entrega ou retirada?</h2>
-      <p>Escolha como deseja receber.</p>
-    </div>
-  </div>
-
-  <div class="choice-row">
-    <label class="choice">
-      <input type="radio" name="fulfillment" value="Entrega" required>
-      <span><b>Entrega</b></span>
-    </label>
-
-    <label class="choice">
-      <input type="radio" name="fulfillment" value="Retirada no local" required>
-      <span><b>Retirada no local</b></span>
-    </label>
-  </div>
-
-  <div id="address-fields" class="fields two hidden">
-    <label>CEP *
-      <input name="cep" placeholder="00000-000">
-    </label>
-
-    <label>Bairro *
-      <input name="neighborhood" placeholder="Seu bairro">
-    </label>
-
-    <label>Rua / Avenida *
-      <input name="street" placeholder="Nome da rua">
-    </label>
-
-    <label>Número *
-      <input name="number" placeholder="Número">
-    </label>
-
-    <label class="full">Complemento
-      <input name="complement" placeholder="Apartamento, casa, bloco...">
-    </label>
-
-    <label class="full">Ponto de referência
-      <input name="reference" placeholder="Perto de...">
-    </label>
-  </div>
-
-  <p class="helper">O valor da entrega será combinado pelo WhatsApp.</p>
-</section>
-
-<section class="panel">
-  <div class="section-heading">
-    <span>04</span>
-    <div>
-      <h2>Pagamento</h2>
-      <p>Como pretende pagar?</p>
-    </div>
-  </div>
-
-  <div class="fields two">
-    <label>Forma de pagamento *
-      <select name="payment" required>
-        <option value="">Selecione</option>
-        <option>Pix</option>
-        <option>Dinheiro</option>
-        <option>Cartão</option>
-      </select>
-    </label>
-
-    <div id="change-box" class="hidden">
-      <label>Precisa de troco? *</label>
-      <div class="choice-row compact">
-        <label class="choice">
-          <input type="radio" name="change" value="Não">
-          <span>Não</span>
-        </label>
-        <label class="choice">
-          <input type="radio" name="change" value="Sim">
-          <span>Sim</span>
-        </label>
+  <section class="panel">
+    <div class="section-heading">
+      <span class="section-number">01</span>
+      <div>
+        <h2>Escolha os sabores</h2>
+        <p>Você pode misturar todos os sabores.</p>
       </div>
     </div>
 
-    <label id="change-amount-box" class="hidden">
-      Troco para quanto? *
-      <input name="changeAmount" inputmode="decimal" placeholder="Ex.: R$ 100,00">
-    </label>
-  </div>
-
-  <label class="observations">Observações
-    <textarea name="notes" rows="3" placeholder="Alguma informação importante para a loja?"></textarea>
-  </label>
-</section>
-
-<section class="panel confirm-panel">
-  <div class="section-heading">
-    <span>05</span>
-    <div>
-      <h2>Confira seu pedido</h2>
-      <p>Revise antes de enviar para a KI-RECHEIO.</p>
+    <div class="notice">
+      Pedido mínimo de 100 unidades. Mínimo de 10 unidades por sabor. Pelo catálogo, até 300 unidades.
     </div>
-  </div>
 
-  <div id="review" class="review">
-    Preencha seus dados e escolha os sabores para montar o resumo.
-  </div>
+    <div id="flavors" class="flavors"></div>
 
-  <button class="primary" type="submit">
-    Conferir e enviar pelo WhatsApp <span>→</span>
-  </button>
+    <div class="quantity-summary">
+      <div>
+        <small>TOTAL DE SALGADINHOS</small>
+        <strong id="total-count">0</strong>
+      </div>
+      <p id="quantity-help">Escolha as quantidades em grupos de 10.</p>
+    </div>
 
-  <p class="confirm-warning">
-    Atenção: seu pedido só será confirmado após a confirmação da KI-RECHEIO pelo WhatsApp.
-  </p>
-</section>
+    <div class="price-display">
+      <span>Valor dos salgados</span>
+      <strong id="price-total">R$ 0,00</strong>
+    </div>
 
-</form>
+    <p class="price-note">
+      R$ 95,00 por cento. A taxa de entrega, quando houver, será combinada pelo WhatsApp.
+      Para pedidos acima de 300 unidades, entre em contato diretamente com a loja.
+    </p>
+  </section>
+
+  <form id="order-form">
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="section-number">02</span>
+        <div>
+          <h2>Seus dados</h2>
+          <p>Informe seus dados para a encomenda.</p>
+        </div>
+      </div>
+
+      <div class="fields two">
+        <label>Nome do cliente *
+          <input name="name" required placeholder="Seu nome completo">
+        </label>
+
+        <label>Telefone / WhatsApp *
+          <input name="phone" required inputmode="tel" placeholder="(37) 99999-9999">
+        </label>
+
+        <label>Data da encomenda *
+          <input name="date" type="date" required min="${localDate(today)}" max="${localDate(maxDate)}">
+        </label>
+
+        <label>Horário desejado *
+          <input name="time" type="time" required>
+        </label>
+      </div>
+
+      <p class="helper">
+        Agendamento para hoje ou para os próximos 3 dias, sujeito à disponibilidade da loja.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="section-number">03</span>
+        <div>
+          <h2>Entrega ou retirada?</h2>
+          <p>Escolha como deseja receber.</p>
+        </div>
+      </div>
+
+      <div class="choice-row">
+        <label class="choice">
+          <input type="radio" name="fulfillment" value="Entrega" required>
+          <span>Entrega</span>
+        </label>
+
+        <label class="choice">
+          <input type="radio" name="fulfillment" value="Retirada no local" required>
+          <span>Retirada no local</span>
+        </label>
+      </div>
+
+      <div id="address-fields" class="fields two hidden">
+        <label>CEP *
+          <input name="cep" placeholder="00000-000">
+        </label>
+
+        <label>Bairro *
+          <input name="neighborhood" placeholder="Seu bairro">
+        </label>
+
+        <label>Rua / Avenida *
+          <input name="street" placeholder="Nome da rua">
+        </label>
+
+        <label>Número *
+          <input name="number" placeholder="Número">
+        </label>
+
+        <label class="full">Complemento
+          <input name="complement" placeholder="Apartamento, casa, bloco...">
+        </label>
+
+        <label class="full">Ponto de referência
+          <input name="reference" placeholder="Perto de...">
+        </label>
+      </div>
+
+      <p class="helper">A taxa de entrega será informada pela loja no WhatsApp.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="section-number">04</span>
+        <div>
+          <h2>Pagamento</h2>
+          <p>Escolha a forma de pagamento.</p>
+        </div>
+      </div>
+
+      <div class="fields two">
+        <label>Forma de pagamento *
+          <select name="payment" required>
+            <option value="">Selecione</option>
+            <option>Pix</option>
+            <option>Dinheiro</option>
+            <option>Cartão</option>
+          </select>
+        </label>
+
+        <div id="change-box" class="hidden">
+          <label>Precisa de troco? *</label>
+          <div class="choice-row compact">
+            <label class="choice">
+              <input type="radio" name="change" value="Não">
+              <span>Não</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="change" value="Sim">
+              <span>Sim</span>
+            </label>
+          </div>
+        </div>
+
+        <label id="change-amount-box" class="hidden">
+          Troco para quanto? *
+          <input name="changeAmount" inputmode="decimal" placeholder="Ex.: R$ 100,00">
+        </label>
+      </div>
+
+      <label class="observations">Observações
+        <textarea name="notes" rows="3" placeholder="Alguma informação para a loja?"></textarea>
+      </label>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="section-number">05</span>
+        <div>
+          <h2>Resumo do pedido</h2>
+          <p>Confira tudo antes de enviar.</p>
+        </div>
+      </div>
+
+      <div id="review" class="review">
+        Escolha os sabores e preencha seus dados para montar o resumo.
+      </div>
+
+      <button class="primary" type="submit">
+        Enviar pedido pelo WhatsApp
+      </button>
+
+      <p class="confirm-warning">
+        Seu pedido só será confirmado depois que a loja responder pelo WhatsApp.
+      </p>
+    </section>
+  </form>
 </main>
 
 <footer>
   <strong>KI-RECHEIO</strong>
+  <p>Pastelaria e Lanchonete</p>
   <p>Avenida Paraná, 398 · Catalão · Divinópolis – MG</p>
   <p>Segunda a sexta: 6h às 18h30 · Sábado: 6h às 13h</p>
   <p><a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noreferrer">(37) 99857-4472 · WhatsApp</a></p>
   <small>Alterações e cancelamentos somente por ligação ou contato direto pelo WhatsApp.</small>
-  <small>Seus dados são usados nesta página apenas para montar a mensagem do pedido. O catálogo não mantém cadastro nem histórico de pedidos.</small>
+  <small>Seus dados são usados para montar a mensagem do pedido. O catálogo não mantém cadastro nem histórico de pedidos.</small>
 </footer>
 `;
 
 const flavorsEl = document.querySelector('#flavors');
 
-flavorsEl.innerHTML = flavors.map(([name], i) => `
-<label class="flavor-row">
-  <span class="flavor-name">${name}</span>
-  <span class="qty-control">
-    <button type="button" aria-label="Diminuir ${name}" data-change="-10" data-index="${i}">−</button>
-    <input aria-label="Quantidade de ${name}" type="number" min="0" max="300" step="10" value="0" data-index="${i}">
-    <button type="button" aria-label="Aumentar ${name}" data-change="10" data-index="${i}">+</button>
-  </span>
-</label>
+flavorsEl.innerHTML = flavors.map((name, i) => `
+  <div class="flavor-row">
+    <span class="flavor-name">${name}</span>
+    <div class="qty-control">
+      <button type="button" aria-label="Diminuir ${name}" data-change="-10" data-index="${i}">−</button>
+      <input type="number" min="0" max="300" step="10" value="0" data-index="${i}" aria-label="Quantidade de ${name}">
+      <button type="button" aria-label="Aumentar ${name}" data-change="10" data-index="${i}">+</button>
+    </div>
+  </div>
 `).join('');
 
 const quantityInputs = [...document.querySelectorAll('.qty-control input')];
-const totalEl = document.querySelector('#total-count');
-const helpEl = document.querySelector('#quantity-help');
-const priceEl = document.querySelector('#price-total');
 
 function getTotal() {
   return quantityInputs.reduce((sum, input) => sum + (Number(input.value) || 0), 0);
 }
 
 function getPrice() {
-  return getTotal() / 100 * PRICE_PER_HUNDRED;
+  return getTotal() * PRICE_PER_HUNDRED / 100;
 }
 
 function selectedFlavors() {
   return quantityInputs.map((input, i) => ({
-    name: flavors[i][0],
+    name: flavors[i],
     qty: Number(input.value) || 0
-  })).filter(x => x.qty > 0);
+  })).filter(item => item.qty > 0);
 }
 
 function updateTotal() {
   const total = getTotal();
 
-  totalEl.textContent = total;
-  priceEl.textContent = money(getPrice());
+  document.querySelector('#total-count').textContent = total;
+  document.querySelector('#price-total').textContent = money(getPrice());
+
+  const help = document.querySelector('#quantity-help');
 
   if (total === 0) {
-    helpEl.textContent = 'Escolha as quantidades em grupos de 10.';
+    help.textContent = 'Escolha as quantidades em grupos de 10.';
   } else if (total < 100) {
-    helpEl.textContent = `Faltam ${100-total} unidades para completar o pedido mínimo.`;
+    help.textContent = `Faltam ${100 - total} unidades para o mínimo.`;
   } else if (total > 300) {
-    helpEl.textContent = 'Acima de 300 unidades, entre em contato diretamente com a loja.';
+    help.textContent = 'Acima de 300, fale diretamente com a loja.';
   } else if (total % 100 !== 0) {
-    helpEl.textContent = 'O total precisa fechar em 100, 200 ou 300 unidades.';
+    help.textContent = 'O total precisa ser 100, 200 ou 300.';
   } else {
-    helpEl.textContent = 'Quantidade válida para encomenda pelo catálogo.';
+    help.textContent = 'Quantidade válida para encomenda!';
   }
 }
 
-quantityInputs.forEach(input => input.addEventListener('input', () => {
-  let n = Math.max(0, Math.min(300, Number(input.value) || 0));
-  n = Math.floor(n / 10) * 10;
-  input.value = n;
-  updateTotal();
-}));
+quantityInputs.forEach(input => {
+  input.addEventListener('input', () => {
+    let number = Math.max(0, Math.min(300, Number(input.value) || 0));
+    number = Math.floor(number / 10) * 10;
+    input.value = number;
+    updateTotal();
+  });
+});
 
-flavorsEl.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-change]');
-  if (!btn) return;
+flavorsEl.addEventListener('click', event => {
+  const button = event.target.closest('button[data-change]');
+  if (!button) return;
 
-  const input = quantityInputs[Number(btn.dataset.index)];
+  const input = quantityInputs[Number(button.dataset.index)];
 
   input.value = Math.max(
     0,
-    Math.min(300, (Number(input.value) || 0) + Number(btn.dataset.change))
+    Math.min(300, (Number(input.value) || 0) + Number(button.dataset.change))
   );
 
   updateTotal();
 });
 
+const form = document.querySelector('#order-form');
 const addressFields = document.querySelector('#address-fields');
-const addressNames = ['cep','neighborhood','street','number'];
 
-document.querySelectorAll('input[name="fulfillment"]').forEach(r => {
-  r.addEventListener('change', () => {
-    const delivery = document.querySelector('input[name="fulfillment"]:checked')?.value === 'Entrega';
+const addressNames = ['cep', 'neighborhood', 'street', 'number'];
+
+document.querySelectorAll('[name="fulfillment"]').forEach(radio => {
+  radio.addEventListener('change', () => {
+    const delivery = document.querySelector('[name="fulfillment"]:checked').value === 'Entrega';
 
     addressFields.classList.toggle('hidden', !delivery);
 
-    addressNames.forEach(n => {
-      const el = document.querySelector(`[name="${n}"]`);
-      el.required = delivery;
+    addressNames.forEach(name => {
+      form.elements[name].required = delivery;
     });
   });
 });
 
-const payment = document.querySelector('[name="payment"]');
+const payment = form.elements.payment;
 const changeBox = document.querySelector('#change-box');
 const changeAmountBox = document.querySelector('#change-amount-box');
 
@@ -886,23 +931,20 @@ payment.addEventListener('change', () => {
 
   if (!cash) {
     document.querySelectorAll('[name="change"]').forEach(r => r.checked = false);
-    document.querySelector('[name="changeAmount"]').value = '';
-    document.querySelector('[name="changeAmount"]').required = false;
+    form.elements.changeAmount.value = '';
+    form.elements.changeAmount.required = false;
     changeAmountBox.classList.add('hidden');
   }
 });
 
-document.querySelectorAll('[name="change"]').forEach(r => {
-  r.addEventListener('change', () => {
-    const need = document.querySelector('[name="change"]:checked')?.value === 'Sim';
+document.querySelectorAll('[name="change"]').forEach(radio => {
+  radio.addEventListener('change', () => {
+    const needChange = document.querySelector('[name="change"]:checked').value === 'Sim';
 
-    changeAmountBox.classList.toggle('hidden', !need);
-    document.querySelector('[name="changeAmount"]').required = need;
+    changeAmountBox.classList.toggle('hidden', !needChange);
+    form.elements.changeAmount.required = needChange;
   });
 });
-
-const form = document.querySelector('#order-form');
-const review = document.querySelector('#review');
 
 const value = name => form.elements[name]?.value?.trim() || '';
 
@@ -910,9 +952,8 @@ const dateText = raw => raw ? raw.split('-').reverse().join('/') : '';
 
 function buildMessage() {
   const chosen = selectedFlavors();
-  const fulfillment = value('fulfillment');
   const total = getTotal();
-  const price = money(getPrice());
+  const fulfillment = value('fulfillment');
 
   const lines = [
     '*NOVA ENCOMENDA – KI-RECHEIO*',
@@ -923,9 +964,10 @@ function buildMessage() {
     `*Horário:* ${value('time')}`,
     '',
     '*SABORES E QUANTIDADES*',
-    ...chosen.map(x => `• ${x.name}: ${x.qty} unidades`),
+    ...chosen.map(item => `• ${item.name}: ${item.qty} unidades`),
+    '',
     `*TOTAL: ${total} unidades*`,
-    `*VALOR DOS SALGADOS: ${price}*`,
+    `*VALOR DOS SALGADOS: ${money(getPrice())}*`,
     '',
     `*Recebimento:* ${fulfillment}`
   ];
@@ -937,14 +979,14 @@ function buildMessage() {
       `*Endereço:* ${value('street')}, ${value('number')}`,
       `*Complemento:* ${value('complement') || 'Não informado'}`,
       `*Referência:* ${value('reference') || 'Não informado'}`,
-      '*Entrega:* valor a combinar pelo WhatsApp'
+      '*Taxa de entrega:* a combinar'
     );
   }
 
   lines.push('', `*Pagamento:* ${value('payment')}`);
 
   if (value('payment') === 'Dinheiro') {
-    lines.push(`*Precisa de troco:* ${value('change') || 'Não informado'}`);
+    lines.push(`*Precisa de troco:* ${value('change')}`);
 
     if (value('change') === 'Sim') {
       lines.push(`*Troco para:* ${value('changeAmount')}`);
@@ -960,14 +1002,14 @@ function buildMessage() {
   return lines.join('\n');
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[character]));
 }
 
 function showReview() {
@@ -975,7 +1017,7 @@ function showReview() {
   const total = getTotal();
   const fulfillment = value('fulfillment');
 
-  review.innerHTML = `
+  document.querySelector('#review').innerHTML = `
     <div class="review-row">
       <span>Cliente</span>
       <b>${escapeHtml(value('name'))}</b>
@@ -997,8 +1039,11 @@ function showReview() {
     </div>
 
     <div class="review-items">
-      ${chosen.map(x => `
-        <div>${escapeHtml(x.name)} <b>${x.qty}</b></div>
+      ${chosen.map(item => `
+        <div>
+          <span>${escapeHtml(item.name)}</span>
+          <b>${item.qty}</b>
+        </div>
       `).join('')}
     </div>
 
@@ -1012,23 +1057,23 @@ function showReview() {
       <strong>${money(getPrice())}</strong>
     </div>
 
-    ${fulfillment === 'Entrega' ? '<p class="helper">Taxa de entrega combinada pelo WhatsApp.</p>' : ''}
+    ${fulfillment === 'Entrega' ? '<p class="helper">Taxa de entrega a combinar pelo WhatsApp.</p>' : ''}
   `;
 }
 
-form.addEventListener('submit', e => {
-  e.preventDefault();
+form.addEventListener('submit', event => {
+  event.preventDefault();
 
   const total = getTotal();
   const chosen = selectedFlavors();
 
   if (total < 100 || total > 300 || total % 100 !== 0) {
-    alert('Escolha pelo menos 100 unidades. O total precisa ser 100, 200 ou 300.');
-    document.querySelector('#flavors').scrollIntoView({behavior:'smooth'});
+    alert('O pedido pelo catálogo deve ter 100, 200 ou 300 unidades.');
+    document.querySelector('#flavors').scrollIntoView({behavior: 'smooth'});
     return;
   }
 
-  if (chosen.some(x => x.qty < 10)) {
+  if (chosen.some(item => item.qty < 10)) {
     alert('Cada sabor escolhido precisa ter pelo menos 10 unidades.');
     return;
   }
@@ -1044,15 +1089,14 @@ form.addEventListener('submit', e => {
 
   const message = buildMessage();
 
-  const ok = confirm(
-    'Confira o resumo do pedido na página. Deseja abrir o WhatsApp para enviar a mensagem à KI-RECHEIO?'
+  const confirmed = confirm(
+    'Confira o resumo do pedido na página. Deseja abrir o WhatsApp para enviar sua encomenda?'
   );
 
-  if (ok) {
+  if (confirmed) {
     window.open(
       `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,
-      '_blank',
-      'noopener,noreferrer'
+      '_blank'
     );
   }
 });
