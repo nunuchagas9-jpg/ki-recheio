@@ -34,7 +34,7 @@ main{max-width:850px;margin:auto;padding:0 15px 40px}
 .flavor-row{background:#202020;border:1px solid #383838;border-radius:9px;padding:10px;display:flex;align-items:center;gap:8px}
 .flavor-name{font-weight:bold;flex:1;font-size:14px}
 .qty-control{display:flex;align-items:center;gap:4px}
-.qty-control button{width:34px;height:35px;background:var(--red);color:white;border:0;border-radius:7px;font-size:21px}
+.qty-control button{width:34px;height:35px;background:var(--red);color:white;border:0;border-radius:7px;font-size:21px;cursor:pointer}
 .qty-control input{width:43px;height:35px;text-align:center;background:#303030;color:white;border:1px solid #555;border-radius:6px}
 .quantity-summary,.price-display{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:10px;margin-top:14px}
 .quantity-summary{background:#fff8df;color:#644b00}
@@ -61,6 +61,7 @@ input[type=date],input[type=time]{color-scheme:dark}
 .review-total,.review-price{font-weight:bold;border:0}
 .review-price strong,.review-total strong{color:var(--yellow)}
 .primary{width:100%;padding:16px;border:0;border-radius:9px;margin-top:17px;background:var(--red);color:white;font-size:16px;font-weight:bold;cursor:pointer}
+.primary:hover{background:#bd1823}
 .confirm-warning{background:#fff8df;color:#806000;padding:11px;border-radius:8px;text-align:center;font-size:12px}
 footer{background:#151515;border-top:2px solid var(--red);text-align:center;padding:25px 15px;font-size:13px;line-height:1.7}
 footer strong{color:var(--yellow);font-size:30px}
@@ -159,7 +160,7 @@ app.innerHTML=`
 <section class="panel">
 <div class="section-heading"><span class="section-number">05</span><div><h2>Resumo do pedido</h2><p>Confira tudo antes de enviar.</p></div></div>
 <div id="review" class="review">Escolha os sabores e preencha seus dados para montar o resumo.</div>
-<button class="primary" type="button" id="send-order" onclick="alert('O botão está funcionando!')">Enviar pedido pelo WhatsApp</button>
+<button class="primary" type="button" id="send-order">Enviar pedido pelo WhatsApp</button>
 <p class="confirm-warning">Seu pedido só será confirmado depois que a loja responder pelo WhatsApp.</p>
 </section>
 </form>
@@ -171,6 +172,7 @@ app.innerHTML=`
 <p>Segunda a sexta: 6h às 18h30 · Sábado: 6h às 13h</p>
 <p><a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">(37) 99857-4472 · WhatsApp</a></p>
 <small>Alterações e cancelamentos somente por ligação ou contato direto pelo WhatsApp.</small>
+<small>Seus dados são usados para montar a mensagem do pedido. O catálogo não mantém cadastro nem histórico de pedidos.</small>
 </footer>
 `;
 const form=document.getElementById('order-form');
@@ -179,9 +181,9 @@ flavorsEl.innerHTML=flavors.map((name,i)=>`
 <div class="flavor-row">
 <span class="flavor-name">${name}</span>
 <div class="qty-control">
-<button type="button" data-change="-10" data-index="${i}">−</button>
-<input type="number" min="0" max="300" step="10" value="0" data-index="${i}">
-<button type="button" data-change="10" data-index="${i}">+</button>
+<button type="button" data-change="-10" data-index="${i}" aria-label="Diminuir ${name}">−</button>
+<input type="number" min="0" max="300" step="10" value="0" data-index="${i}" aria-label="Quantidade de ${name}">
+<button type="button" data-change="10" data-index="${i}" aria-label="Aumentar ${name}">+</button>
 </div></div>`).join('');
 const quantityInputs=[...document.querySelectorAll('.qty-control input')];
 function getTotal(){return quantityInputs.reduce((sum,input)=>sum+(Number(input.value)||0),0)}
@@ -236,9 +238,10 @@ changeAmountBox.classList.add('hidden');
 });
 document.querySelectorAll('[name="change"]').forEach(radio=>{
 radio.addEventListener('change',()=>{
-const needChange=document.querySelector('[name="change"]:checked').value==='Sim';
+const selected=document.querySelector('[name="change"]:checked');
+const needChange=selected && selected.value==='Sim';
 changeAmountBox.classList.toggle('hidden',!needChange);
-form.elements.changeAmount.required=needChange;
+form.elements.changeAmount.required=!!needChange;
 if(!needChange)form.elements.changeAmount.value='';
 });
 });
@@ -260,7 +263,14 @@ const lines=[
 `*Recebimento:* ${fulfillment}`
 ];
 if(fulfillment==='Entrega'){
-lines.push(`*CEP:* ${value('cep')}`,`*Bairro:* ${value('neighborhood')}`,`*Endereço:* ${value('street')}, ${value('number')}`,`*Complemento:* ${value('complement')||'Não informado'}`,`*Referência:* ${value('reference')||'Não informado'}`,'*Taxa de entrega:* a combinar');
+lines.push(
+`*CEP:* ${value('cep')}`,
+`*Bairro:* ${value('neighborhood')}`,
+`*Endereço:* ${value('street')}, ${value('number')}`,
+`*Complemento:* ${value('complement')||'Não informado'}`,
+`*Referência:* ${value('reference')||'Não informado'}`,
+'*Taxa de entrega:* a combinar'
+);
 }
 lines.push('',`*Pagamento:* ${value('payment')}`);
 if(value('payment')==='Dinheiro'){
@@ -297,10 +307,7 @@ return;
 const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(buildMessage());
 window.location.href=url;
 }
-document.getElementById('send-order').addEventListener('click',()=>{
-// TESTE: este aviso confirma que o clique está chegando ao botão.
-alert('O botão está funcionando!');
-});
+document.getElementById('send-order').addEventListener('click',sendOrder);
 updateTotal();
 </script>
 </body>
