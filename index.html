@@ -15,30 +15,24 @@
   --red-dark: #bd1823;
   --yellow: #ffc928;
   --white: #ffffff;
-  --black: #ffffff;
   --gray: #c5c5c5;
   --light: #181818;
   --border: #383838;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: 'DM Sans', sans-serif;
-  background: #000000;
-  color: #ffffff;
+  background: #000;
+  color: #fff;
 }
 
-button, input, select, textarea {
-  font: inherit;
-}
+button, input, select, textarea { font: inherit; }
 
 .top {
   background: #101010;
-  color: white;
   padding: 17px 20px;
   border-bottom: 3px solid var(--red);
 }
@@ -54,7 +48,6 @@ button, input, select, textarea {
 
 .brand small {
   display: block;
-  font-family: 'DM Sans', sans-serif;
   font-size: 11px;
   letter-spacing: 2.5px;
   font-weight: 800;
@@ -72,9 +65,7 @@ button, input, select, textarea {
   text-shadow: 2px 2px 0 #7f1018;
 }
 
-.brand strong span {
-  color: var(--yellow);
-}
+.brand strong span { color: var(--yellow); }
 
 .whats-link {
   background: var(--red);
@@ -89,13 +80,9 @@ button, input, select, textarea {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: .2s;
 }
 
-.whats-link:hover {
-  background: var(--red-dark);
-  transform: translateY(-1px);
-}
+.whats-link:hover { background: var(--red-dark); }
 
 .whats-link svg {
   width: 19px;
@@ -132,9 +119,7 @@ main {
   letter-spacing: -1.3px;
 }
 
-.hero h1 span {
-  color: var(--red);
-}
+.hero h1 span { color: var(--red); }
 
 .hero p {
   margin: 0;
@@ -155,9 +140,7 @@ main {
   font-weight: 800;
 }
 
-.hero-price strong {
-  font-size: 21px;
-}
+.hero-price strong { font-size: 21px; }
 
 .panel {
   border: 1px solid var(--border);
@@ -251,10 +234,6 @@ main {
   cursor: pointer;
 }
 
-.qty-control button:active {
-  background: var(--red-dark);
-}
-
 .qty-control input {
   width: 42px;
   height: 35px;
@@ -336,14 +315,8 @@ main {
   margin: 11px 0 0;
 }
 
-.fields {
-  display: grid;
-  gap: 14px;
-}
-
-.fields.two {
-  grid-template-columns: 1fr 1fr;
-}
+.fields { display: grid; gap: 14px; }
+.fields.two { grid-template-columns: 1fr 1fr; }
 
 label {
   font-size: 14px;
@@ -367,9 +340,7 @@ label {
 }
 
 .fields input::placeholder,
-.observations textarea::placeholder {
-  color: #aaaaaa;
-}
+.observations textarea::placeholder { color: #aaa; }
 
 .fields input:focus,
 .fields select:focus,
@@ -379,9 +350,7 @@ label {
 }
 
 input[type="date"],
-input[type="time"] {
-  color-scheme: dark;
-}
+input[type="time"] { color-scheme: dark; }
 
 .choice-row {
   display: flex;
@@ -389,15 +358,8 @@ input[type="time"] {
   margin-bottom: 14px;
 }
 
-.choice {
-  flex: 1;
-  cursor: pointer;
-}
-
-.choice input {
-  position: absolute;
-  opacity: 0;
-}
+.choice { flex: 1; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; }
 
 .choice span {
   display: block;
@@ -417,26 +379,16 @@ input[type="time"] {
   font-weight: 800;
 }
 
-.compact .choice span {
-  padding: 10px;
-}
-
-.full {
-  grid-column: 1 / -1;
-}
+.compact .choice span { padding: 10px; }
+.full { grid-column: 1 / -1; }
 
 .observations {
   display: block;
   margin-top: 15px;
 }
 
-.observations textarea {
-  resize: vertical;
-}
-
-.hidden {
-  display: none !important;
-}
+.observations textarea { resize: vertical; }
+.hidden { display: none !important; }
 
 .review {
   border: 1px solid #444;
@@ -455,13 +407,8 @@ input[type="time"] {
   border-bottom: 1px solid #444;
 }
 
-.review-row span {
-  color: #c5c5c5;
-}
-
-.review-row b {
-  text-align: right;
-}
+.review-row span { color: #c5c5c5; }
+.review-row b { text-align: right; }
 
 .review-items {
   padding: 10px 0;
@@ -487,13 +434,9 @@ input[type="time"] {
 }
 
 .review-total strong,
-.review-price strong {
-  color: var(--yellow);
-}
+.review-price strong { color: var(--yellow); }
 
-.review-price strong {
-  font-size: 20px;
-}
+.review-price strong { font-size: 20px; }
 
 .primary {
   width: 100%;
@@ -508,9 +451,7 @@ input[type="time"] {
   cursor: pointer;
 }
 
-.primary:hover {
-  background: var(--red-dark);
-}
+.primary:hover { background: var(--red-dark); }
 
 .confirm-warning {
   color: #806000;
@@ -540,9 +481,7 @@ footer strong {
   letter-spacing: 2px;
 }
 
-footer p {
-  margin: 5px 0;
-}
+footer p { margin: 5px 0; }
 
 footer a {
   color: var(--yellow);
@@ -554,85 +493,31 @@ footer small {
   display: block;
   max-width: 580px;
   margin: 10px auto 0;
-  color: #bbbbbb;
+  color: #bbb;
   font-size: 12px;
 }
 
 @media(max-width:620px) {
-  .top {
-    padding: 14px;
-  }
-
-  .brand small {
-    font-size: 9px;
-    letter-spacing: 1.7px;
-  }
-
-  .brand strong {
-    font-size: 36px;
-  }
-
-  .whats-link {
-    padding: 10px 11px;
-    font-size: 12px;
-    gap: 6px;
-  }
-
-  .whats-link svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  main {
-    padding: 0 12px 35px;
-  }
-
-  .hero {
-    padding: 30px 5px 23px;
-  }
-
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  .panel {
-    padding: 16px 12px;
-  }
-
-  .flavors {
-    grid-template-columns: 1fr;
-  }
-
-  .fields.two {
-    grid-template-columns: 1fr;
-  }
-
-  .full {
-    grid-column: auto;
-  }
-
-  .section-heading h2 {
-    font-size: 19px;
-  }
-
-  .flavor-name {
-    font-size: 15px;
-  }
+  .top { padding: 14px; }
+  .brand small { font-size: 9px; letter-spacing: 1.7px; }
+  .brand strong { font-size: 36px; }
+  .whats-link { padding: 10px 11px; font-size: 12px; gap: 6px; }
+  .whats-link svg { width: 17px; height: 17px; }
+  main { padding: 0 12px 35px; }
+  .hero { padding: 30px 5px 23px; }
+  .hero h1 { font-size: 34px; }
+  .panel { padding: 16px 12px; }
+  .flavors { grid-template-columns: 1fr; }
+  .fields.two { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .section-heading h2 { font-size: 19px; }
+  .flavor-name { font-size: 15px; }
 }
 
 @media(max-width:370px) {
-  .brand strong {
-    font-size: 31px;
-  }
-
-  .brand small {
-    font-size: 8px;
-  }
-
-  .whats-link {
-    padding: 9px;
-    font-size: 11px;
-  }
+  .brand strong { font-size: 31px; }
+  .brand small { font-size: 8px; }
+  .whats-link { padding: 9px; font-size: 11px; }
 }
 </style>
 </head>
@@ -641,6 +526,8 @@ footer small {
 <div id="app"></div>
 
 <script>
+'use strict';
+
 const WHATSAPP = '5537998574472';
 const PRICE_PER_HUNDRED = 95;
 
@@ -828,15 +715,15 @@ app.innerHTML = `
       </div>
 
       <div class="fields two">
-  <label>Forma de pagamento *
-    <select name="payment" required>
-      <option value="">Selecione</option>
-      <option>Pix</option>
-      <option>Dinheiro</option>
-      <option>Cartão de crédito</option>
-      <option>Cartão de débito</option>
-    </select>
-  </label>
+        <label>Forma de pagamento *
+          <select name="payment" required>
+            <option value="">Selecione</option>
+            <option>Pix</option>
+            <option>Dinheiro</option>
+            <option>Cartão de crédito</option>
+            <option>Cartão de débito</option>
+          </select>
+        </label>
 
         <div id="change-box" class="hidden">
           <label>Precisa de troco? *</label>
@@ -1163,10 +1050,11 @@ form.addEventListener('submit', event => {
   );
 
   if (confirmed) {
-    window.open(
-      `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,
-      '_blank'
-    );
+    const whatsappUrl =
+      `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+    // Abre o WhatsApp na mesma aba para evitar bloqueio de pop-up.
+    window.location.href = whatsappUrl;
   }
 });
 
