@@ -235,7 +235,6 @@ function updateTotal(){
   if(total===0)help.textContent='Escolha as quantidades em grupos de 10.';
   else if(total<100)help.textContent=`Faltam ${100-total} unidades para o mínimo.`;
   else if(total>300)help.textContent='Acima de 300, fale diretamente com a loja.';
-  else if(total%100!==0)help.textContent='O total precisa ser 100, 200 ou 300.';
   else help.textContent='Quantidade válida para encomenda!';
 }
 
@@ -363,59 +362,42 @@ function buildMessage(){
 }
 
 function sendOrder(){
-  const button=document.getElementById('send-order');
+  const total=getTotal();
+  const chosen=selectedFlavors();
 
-  try{
-    const total=getTotal();
-    const chosen=selectedFlavors();
-
-    if(total<100||total>300||total%100!==0){
-      alert('O pedido deve ter 100, 200 ou 300 unidades.');
-      document.getElementById('flavors').scrollIntoView({behavior:'smooth'});
-      return;
-    }
-
-    if(chosen.length===0){
-      alert('Escolha pelo menos um sabor.');
-      return;
-    }
-
-    if(!form.checkValidity()){
-      form.reportValidity();
-      return;
-    }
-
-    if(value('payment')==='Dinheiro'&&!value('change')){
-      alert('Informe se precisa de troco.');
-      return;
-    }
-
-    if(value('payment')==='Dinheiro'&&
-       value('change')==='Sim'&&!value('changeAmount')){
-      alert('Informe para quanto precisa de troco.');
-      return;
-    }
-
-    const message=buildMessage();
-    const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message);
-
-    // Abre o WhatsApp diretamente a partir do clique do usuário.
-    const link=document.createElement('a');
-    link.href=url;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    link.style.display='none';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-  }catch(error){
-    alert('Não foi possível montar o pedido: '+error.message);
-    console.error(error);
+  if(total<100||total>300){
+    alert('O pedido deve ter no mínimo 100 e no máximo 300 unidades.');
+    document.getElementById('flavors').scrollIntoView({behavior:'smooth'});
+    return;
   }
+
+  if(chosen.length===0){
+    alert('Escolha pelo menos um sabor.');
+    return;
+  }
+
+  if(!form.checkValidity()){
+    form.reportValidity();
+    return;
+  }
+
+  if(value('payment')==='Dinheiro'&&!value('change')){
+    alert('Informe se precisa de troco.');
+    return;
+  }
+
+  if(value('payment')==='Dinheiro'&&
+     value('change')==='Sim'&&!value('changeAmount')){
+    alert('Informe para quanto precisa de troco.');
+    return;
+  }
+
+  const message=buildMessage();
+  const url='https://api.whatsapp.com/send?phone='+WHATSAPP+'&text='+encodeURIComponent(message);
+
+  window.location.href=url;
 }
 
-// Registra o evento depois que o botão já existe na página.
 document.getElementById('send-order').addEventListener('click',sendOrder);
 
 updateTotal();
