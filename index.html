@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -62,6 +63,7 @@ input[type=date],input[type=time]{color-scheme:dark}
 .review-price strong,.review-total strong{color:var(--yellow)}
 .primary{width:100%;padding:16px;border:0;border-radius:9px;margin-top:17px;background:var(--red);color:white;font-size:16px;font-weight:bold;cursor:pointer}
 .primary:hover{background:#bd1823}
+.primary:disabled{opacity:.65;cursor:wait}
 .confirm-warning{background:#fff8df;color:#806000;padding:11px;border-radius:8px;text-align:center;font-size:12px}
 footer{background:#151515;border-top:2px solid var(--red);text-align:center;padding:25px 15px;font-size:13px;line-height:1.7}
 footer strong{color:var(--yellow);font-size:30px}
@@ -78,6 +80,7 @@ footer a{color:var(--yellow);font-weight:bold}
 <div id="app"></div>
 <script>
 'use strict';
+
 const WHATSAPP='5537998574472';
 const PRICE_PER_HUNDRED=95;
 const flavors=[
@@ -85,15 +88,21 @@ const flavors=[
 'Pastel de frango','Coxinha','Empadinha','Quibe',
 'Bolinha de queijo','Bolinha de presunto','Bolinha de queijo com milho'
 ];
-const money=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+const money=value=>value.toLocaleString('pt-BR',{
+  style:'currency',currency:'BRL'
+});
+
 const app=document.getElementById('app');
 const today=new Date();
 const maxDate=new Date(today);
 maxDate.setDate(maxDate.getDate()+3);
+
 const localDate=date=>{
-const copy=new Date(date.getTime()-date.getTimezoneOffset()*60000);
-return copy.toISOString().slice(0,10);
+  const copy=new Date(date.getTime()-date.getTimezoneOffset()*60000);
+  return copy.toISOString().slice(0,10);
 };
+
 app.innerHTML=`
 <header class="top"><div class="top-inner">
 <div class="brand"><small>PASTELARIA E LANCHONETE</small><strong>KI-<span>RECHEIO</span></strong></div>
@@ -106,6 +115,7 @@ app.innerHTML=`
 <p>Escolha seus sabores favoritos.<br>Fritos na hora e prontos para servir.</p>
 <div class="hero-price">O cento <strong>R$ 95,00</strong></div>
 </section>
+
 <section class="panel">
 <div class="section-heading"><span class="section-number">01</span><div><h2>Escolha os sabores</h2><p>Você pode misturar todos os sabores.</p></div></div>
 <div class="notice">Pedido mínimo de 100 unidades. Mínimo de 10 unidades por sabor. Pelo catálogo, até 300 unidades.</div>
@@ -114,6 +124,7 @@ app.innerHTML=`
 <div class="price-display"><span>Valor dos salgados</span><strong id="price-total">R$ 0,00</strong></div>
 <p class="price-note">R$ 95,00 por cento. A taxa de entrega, quando houver, será combinada pelo WhatsApp. Para pedidos acima de 300 unidades, entre em contato diretamente com a loja.</p>
 </section>
+
 <form id="order-form" novalidate>
 <section class="panel">
 <div class="section-heading"><span class="section-number">02</span><div><h2>Seus dados</h2><p>Informe seus dados para a encomenda.</p></div></div>
@@ -125,6 +136,7 @@ app.innerHTML=`
 </div>
 <p class="helper">Agendamento para hoje ou para os próximos 3 dias, sujeito à disponibilidade da loja.</p>
 </section>
+
 <section class="panel">
 <div class="section-heading"><span class="section-number">03</span><div><h2>Entrega ou retirada?</h2><p>Escolha como deseja receber.</p></div></div>
 <div class="choice-row">
@@ -141,6 +153,7 @@ app.innerHTML=`
 </div>
 <p class="helper">A taxa de entrega será informada pela loja no WhatsApp.</p>
 </section>
+
 <section class="panel">
 <div class="section-heading"><span class="section-number">04</span><div><h2>Pagamento</h2><p>Escolha a forma de pagamento.</p></div></div>
 <div class="fields two">
@@ -157,6 +170,7 @@ app.innerHTML=`
 </div>
 <label class="observations">Observações<textarea name="notes" rows="3" placeholder="Alguma informação para a loja?"></textarea></label>
 </section>
+
 <section class="panel">
 <div class="section-heading"><span class="section-number">05</span><div><h2>Resumo do pedido</h2><p>Confira tudo antes de enviar.</p></div></div>
 <div id="review" class="review">Escolha os sabores e preencha seus dados para montar o resumo.</div>
@@ -165,6 +179,7 @@ app.innerHTML=`
 </section>
 </form>
 </main>
+
 <footer>
 <strong>KI-RECHEIO</strong>
 <p>Pastelaria e Lanchonete</p>
@@ -175,8 +190,10 @@ app.innerHTML=`
 <small>Seus dados são usados para montar a mensagem do pedido. O catálogo não mantém cadastro nem histórico de pedidos.</small>
 </footer>
 `;
+
 const form=document.getElementById('order-form');
 const flavorsEl=document.getElementById('flavors');
+
 flavorsEl.innerHTML=flavors.map((name,i)=>`
 <div class="flavor-row">
 <span class="flavor-name">${name}</span>
@@ -185,130 +202,224 @@ flavorsEl.innerHTML=flavors.map((name,i)=>`
 <input type="number" min="0" max="300" step="10" value="0" data-index="${i}" aria-label="Quantidade de ${name}">
 <button type="button" data-change="10" data-index="${i}" aria-label="Aumentar ${name}">+</button>
 </div></div>`).join('');
+
 const quantityInputs=[...document.querySelectorAll('.qty-control input')];
-function getTotal(){return quantityInputs.reduce((sum,input)=>sum+(Number(input.value)||0),0)}
-function getPrice(){return getTotal()*PRICE_PER_HUNDRED/100}
-function selectedFlavors(){return quantityInputs.map((input,i)=>({name:flavors[i],qty:Number(input.value)||0})).filter(item=>item.qty>0)}
-function value(name){return form.elements[name]?.value?.trim()||''}
-function updateTotal(){
-const total=getTotal();
-document.getElementById('total-count').textContent=total;
-document.getElementById('price-total').textContent=money(getPrice());
-const help=document.getElementById('quantity-help');
-if(total===0)help.textContent='Escolha as quantidades em grupos de 10.';
-else if(total<100)help.textContent=`Faltam ${100-total} unidades para o mínimo.`;
-else if(total>300)help.textContent='Acima de 300, fale diretamente com a loja.';
-else if(total%100!==0)help.textContent='O total precisa ser 100, 200 ou 300.';
-else help.textContent='Quantidade válida para encomenda!';
+
+function getTotal(){
+  return quantityInputs.reduce((sum,input)=>sum+(Number(input.value)||0),0);
 }
+
+function getPrice(){
+  return getTotal()*PRICE_PER_HUNDRED/100;
+}
+
+function selectedFlavors(){
+  return quantityInputs.map((input,i)=>({
+    name:flavors[i],qty:Number(input.value)||0
+  })).filter(item=>item.qty>0);
+}
+
+function value(name){
+  const field=form.elements.namedItem(name);
+  if(!field)return '';
+  if(field instanceof RadioNodeList)return field.value.trim();
+  return String(field.value||'').trim();
+}
+
+function updateTotal(){
+  const total=getTotal();
+  document.getElementById('total-count').textContent=total;
+  document.getElementById('price-total').textContent=money(getPrice());
+
+  const help=document.getElementById('quantity-help');
+  if(total===0)help.textContent='Escolha as quantidades em grupos de 10.';
+  else if(total<100)help.textContent=`Faltam ${100-total} unidades para o mínimo.`;
+  else if(total>300)help.textContent='Acima de 300, fale diretamente com a loja.';
+  else if(total%100!==0)help.textContent='O total precisa ser 100, 200 ou 300.';
+  else help.textContent='Quantidade válida para encomenda!';
+}
+
+function updateReview(){
+  const chosen=selectedFlavors();
+  const total=getTotal();
+  const review=document.getElementById('review');
+
+  if(!total){
+    review.textContent='Escolha os sabores e preencha seus dados para montar o resumo.';
+    return;
+  }
+
+  review.innerHTML=`
+    <div><strong>${total} unidades</strong></div>
+    ${chosen.map(item=>`<div class="review-row"><span>${item.name}</span><strong>${item.qty}</strong></div>`).join('')}
+    <div class="review-price"><span>Valor dos salgados</span><strong>${money(getPrice())}</strong></div>
+  `;
+}
+
 quantityInputs.forEach(input=>input.addEventListener('input',()=>{
-let number=Math.max(0,Math.min(300,Number(input.value)||0));
-number=Math.floor(number/10)*10;
-input.value=number;
-updateTotal();
+  let number=Math.max(0,Math.min(300,Number(input.value)||0));
+  number=Math.floor(number/10)*10;
+  input.value=number;
+  updateTotal();
+  updateReview();
 }));
+
 flavorsEl.addEventListener('click',event=>{
-const button=event.target.closest('button[data-change]');
-if(!button)return;
-const input=quantityInputs[Number(button.dataset.index)];
-input.value=Math.max(0,Math.min(300,(Number(input.value)||0)+Number(button.dataset.change)));
-updateTotal();
+  const button=event.target.closest('button[data-change]');
+  if(!button)return;
+  const input=quantityInputs[Number(button.dataset.index)];
+  input.value=Math.max(0,Math.min(300,(Number(input.value)||0)+Number(button.dataset.change)));
+  updateTotal();
+  updateReview();
 });
+
 const addressFields=document.getElementById('address-fields');
 const addressNames=['cep','neighborhood','street','number'];
+
 document.querySelectorAll('[name="fulfillment"]').forEach(radio=>{
-radio.addEventListener('change',()=>{
-const delivery=document.querySelector('[name="fulfillment"]:checked').value==='Entrega';
-addressFields.classList.toggle('hidden',!delivery);
-addressNames.forEach(name=>form.elements[name].required=delivery);
+  radio.addEventListener('change',()=>{
+    const delivery=value('fulfillment')==='Entrega';
+    addressFields.classList.toggle('hidden',!delivery);
+    addressNames.forEach(name=>{
+      form.elements.namedItem(name).required=delivery;
+    });
+  });
 });
-});
-const payment=form.elements.payment;
+
+const payment=form.elements.namedItem('payment');
 const changeBox=document.getElementById('change-box');
 const changeAmountBox=document.getElementById('change-amount-box');
+
 payment.addEventListener('change',()=>{
-const cash=payment.value==='Dinheiro';
-changeBox.classList.toggle('hidden',!cash);
-if(!cash){
-document.querySelectorAll('[name="change"]').forEach(r=>r.checked=false);
-form.elements.changeAmount.value='';
-form.elements.changeAmount.required=false;
-changeAmountBox.classList.add('hidden');
-}
+  const cash=payment.value==='Dinheiro';
+  changeBox.classList.toggle('hidden',!cash);
+
+  if(!cash){
+    document.querySelectorAll('[name="change"]').forEach(r=>r.checked=false);
+    form.elements.namedItem('changeAmount').value='';
+    form.elements.namedItem('changeAmount').required=false;
+    changeAmountBox.classList.add('hidden');
+  }
 });
+
 document.querySelectorAll('[name="change"]').forEach(radio=>{
-radio.addEventListener('change',()=>{
-const selected=document.querySelector('[name="change"]:checked');
-const needChange=selected && selected.value==='Sim';
-changeAmountBox.classList.toggle('hidden',!needChange);
-form.elements.changeAmount.required=!!needChange;
-if(!needChange)form.elements.changeAmount.value='';
+  radio.addEventListener('change',()=>{
+    const needChange=value('change')==='Sim';
+    changeAmountBox.classList.toggle('hidden',!needChange);
+    form.elements.namedItem('changeAmount').required=needChange;
+    if(!needChange)form.elements.namedItem('changeAmount').value='';
+  });
 });
-});
-function dateText(raw){return raw?raw.split('-').reverse().join('/') : ''}
+
+function dateText(raw){
+  return raw?raw.split('-').reverse().join('/'):'';
+}
+
 function buildMessage(){
-const chosen=selectedFlavors();
-const total=getTotal();
-const fulfillment=value('fulfillment');
-const lines=[
-'*NOVA ENCOMENDA – KI-RECHEIO*','',
-`*Cliente:* ${value('name')}`,
-`*Telefone:* ${value('phone')}`,
-`*Data:* ${dateText(value('date'))}`,
-`*Horário:* ${value('time')}`,'',
-'*SABORES E QUANTIDADES*',
-...chosen.map(item=>`• ${item.name}: ${item.qty} unidades`),'',
-`*TOTAL: ${total} unidades*`,
-`*VALOR DOS SALGADOS: ${money(getPrice())}*`,'',
-`*Recebimento:* ${fulfillment}`
-];
-if(fulfillment==='Entrega'){
-lines.push(
-`*CEP:* ${value('cep')}`,
-`*Bairro:* ${value('neighborhood')}`,
-`*Endereço:* ${value('street')}, ${value('number')}`,
-`*Complemento:* ${value('complement')||'Não informado'}`,
-`*Referência:* ${value('reference')||'Não informado'}`,
-'*Taxa de entrega:* a combinar'
-);
+  const chosen=selectedFlavors();
+  const total=getTotal();
+  const fulfillment=value('fulfillment');
+
+  const lines=[
+    '*NOVA ENCOMENDA – KI-RECHEIO*','',
+    `*Cliente:* ${value('name')}`,
+    `*Telefone:* ${value('phone')}`,
+    `*Data:* ${dateText(value('date'))}`,
+    `*Horário:* ${value('time')}`,'',
+    '*SABORES E QUANTIDADES*',
+    ...chosen.map(item=>`• ${item.name}: ${item.qty} unidades`),'',
+    `*TOTAL: ${total} unidades*`,
+    `*VALOR DOS SALGADOS: ${money(getPrice())}*`,'',
+    `*Recebimento:* ${fulfillment}`
+  ];
+
+  if(fulfillment==='Entrega'){
+    lines.push(
+      `*CEP:* ${value('cep')}`,
+      `*Bairro:* ${value('neighborhood')}`,
+      `*Endereço:* ${value('street')}, ${value('number')}`,
+      `*Complemento:* ${value('complement')||'Não informado'}`,
+      `*Referência:* ${value('reference')||'Não informado'}`,
+      '*Taxa de entrega:* a combinar'
+    );
+  }
+
+  lines.push('',`*Pagamento:* ${value('payment')}`);
+
+  if(value('payment')==='Dinheiro'){
+    lines.push(`*Precisa de troco:* ${value('change')}`);
+    if(value('change')==='Sim'){
+      lines.push(`*Troco para:* ${value('changeAmount')}`);
+    }
+  }
+
+  lines.push(
+    `*Observações:* ${value('notes')||'Nenhuma'}`,
+    '',
+    '*Aguardando confirmação da loja.*'
+  );
+
+  return lines.join('\n');
 }
-lines.push('',`*Pagamento:* ${value('payment')}`);
-if(value('payment')==='Dinheiro'){
-lines.push(`*Precisa de troco:* ${value('change')}`);
-if(value('change')==='Sim')lines.push(`*Troco para:* ${value('changeAmount')}`);
-}
-lines.push(`*Observações:* ${value('notes')||'Nenhuma'}`,'','*Aguardando confirmação da loja.*');
-return lines.join('\n');
-}
+
 function sendOrder(){
-const total=getTotal();
-const chosen=selectedFlavors();
-if(total<100||total>300||total%100!==0){
-alert('O pedido deve ter 100, 200 ou 300 unidades.');
-document.getElementById('flavors').scrollIntoView({behavior:'smooth'});
-return;
+  const button=document.getElementById('send-order');
+
+  try{
+    const total=getTotal();
+    const chosen=selectedFlavors();
+
+    if(total<100||total>300||total%100!==0){
+      alert('O pedido deve ter 100, 200 ou 300 unidades.');
+      document.getElementById('flavors').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+
+    if(chosen.length===0){
+      alert('Escolha pelo menos um sabor.');
+      return;
+    }
+
+    if(!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+
+    if(value('payment')==='Dinheiro'&&!value('change')){
+      alert('Informe se precisa de troco.');
+      return;
+    }
+
+    if(value('payment')==='Dinheiro'&&
+       value('change')==='Sim'&&!value('changeAmount')){
+      alert('Informe para quanto precisa de troco.');
+      return;
+    }
+
+    const message=buildMessage();
+    const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message);
+
+    // Abre o WhatsApp diretamente a partir do clique do usuário.
+    const link=document.createElement('a');
+    link.href=url;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.style.display='none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+  }catch(error){
+    alert('Não foi possível montar o pedido: '+error.message);
+    console.error(error);
+  }
 }
-if(chosen.some(item=>item.qty<10)){
-alert('Cada sabor escolhido precisa ter pelo menos 10 unidades.');
-return;
-}
-if(!form.checkValidity()){
-form.reportValidity();
-return;
-}
-if(value('payment')==='Dinheiro'&&!value('change')){
-alert('Informe se precisa de troco.');
-return;
-}
-if(value('payment')==='Dinheiro'&&value('change')==='Sim'&&!value('changeAmount')){
-alert('Informe para quanto precisa de troco.');
-return;
-}
-const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(buildMessage());
-window.location.href=url;
-}
+
+// Registra o evento depois que o botão já existe na página.
 document.getElementById('send-order').addEventListener('click',sendOrder);
+
 updateTotal();
+updateReview();
 </script>
 </body>
 </html>
