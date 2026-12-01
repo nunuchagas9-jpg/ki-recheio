@@ -83,6 +83,7 @@ footer a{color:var(--yellow);font-weight:bold}
 
 const WHATSAPP='5537998574472';
 const PRICE_PER_HUNDRED=95;
+
 const flavors=[
 'Pastel de queijo','Pastel de presunto','Pastel de carne',
 'Pastel de frango','Coxinha','Empadinha','Quibe',
@@ -292,6 +293,7 @@ const changeAmountBox=document.getElementById('change-amount-box');
 payment.addEventListener('change',()=>{
   const cash=payment.value==='Dinheiro';
   changeBox.classList.toggle('hidden',!cash);
+  document.querySelectorAll('[name="change"]').forEach(r=>r.required=cash);
 
   if(!cash){
     document.querySelectorAll('[name="change"]').forEach(r=>r.checked=false);
@@ -365,14 +367,14 @@ function sendOrder(){
   const total=getTotal();
   const chosen=selectedFlavors();
 
-  if(total<100||total>300){
-    alert('O pedido deve ter no mínimo 100 e no máximo 300 unidades.');
+  if(total<100||total>300||total%100!==0){
+    alert('O pedido precisa ter 100, 200 ou 300 unidades.');
     document.getElementById('flavors').scrollIntoView({behavior:'smooth'});
     return;
   }
 
-  if(chosen.length===0){
-    alert('Escolha pelo menos um sabor.');
+  if(chosen.some(item=>item.qty<10)){
+    alert('Cada sabor escolhido precisa ter pelo menos 10 unidades.');
     return;
   }
 
@@ -386,16 +388,16 @@ function sendOrder(){
     return;
   }
 
-  if(value('payment')==='Dinheiro'&&
-     value('change')==='Sim'&&!value('changeAmount')){
+  if(value('payment')==='Dinheiro'&&value('change')==='Sim'&&!value('changeAmount')){
     alert('Informe para quanto precisa de troco.');
     return;
   }
 
   const message=buildMessage();
-  const url='https://api.whatsapp.com/send?phone='+WHATSAPP+'&text='+encodeURIComponent(message);
+  const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message);
 
-  window.location.href=url;
+  // Navegação direta: evita bloqueio de nova janela no iPhone.
+  window.location.assign(url);
 }
 
 document.getElementById('send-order').addEventListener('click',sendOrder);
