@@ -621,7 +621,7 @@ app.innerHTML = `
     </p>
   </section>
 
-  <form id="order-form">
+  <form id="order-form" novalidate>
 
     <section class="panel">
       <div class="section-heading">
@@ -763,7 +763,7 @@ app.innerHTML = `
         Escolha os sabores e preencha seus dados para montar o resumo.
       </div>
 
-      <button class="primary" type="submit">
+      <button class="primary" type="button" id="send-order">
         Enviar pedido pelo WhatsApp
       </button>
 
@@ -861,7 +861,6 @@ flavorsEl.addEventListener('click', event => {
 
 const form = document.querySelector('#order-form');
 const addressFields = document.querySelector('#address-fields');
-
 const addressNames = ['cep', 'neighborhood', 'street', 'number'];
 
 document.querySelectorAll('[name="fulfillment"]').forEach(radio => {
@@ -899,6 +898,8 @@ document.querySelectorAll('[name="change"]').forEach(radio => {
 
     changeAmountBox.classList.toggle('hidden', !needChange);
     form.elements.changeAmount.required = needChange;
+
+    if (!needChange) form.elements.changeAmount.value = '';
   });
 });
 
@@ -1017,15 +1018,13 @@ function showReview() {
   `;
 }
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
-
+document.querySelector('#send-order').addEventListener('click', () => {
   const total = getTotal();
   const chosen = selectedFlavors();
 
   if (total < 100 || total > 300 || total % 100 !== 0) {
-    alert('O pedido pelo catálogo deve ter 100, 200 ou 300 unidades.');
-    document.querySelector('#flavors').scrollIntoView({behavior: 'smooth'});
+    alert('O pedido deve ter 100, 200 ou 300 unidades.');
+    document.querySelector('#flavors').scrollIntoView({ behavior: 'smooth' });
     return;
   }
 
@@ -1034,10 +1033,22 @@ form.addEventListener('submit', event => {
     return;
   }
 
-  if (!form.reportValidity()) return;
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
 
   if (value('payment') === 'Dinheiro' && !value('change')) {
     alert('Informe se precisa de troco.');
+    return;
+  }
+
+  if (
+    value('payment') === 'Dinheiro' &&
+    value('change') === 'Sim' &&
+    !value('changeAmount')
+  ) {
+    alert('Informe para quanto precisa de troco.');
     return;
   }
 
@@ -1045,17 +1056,11 @@ form.addEventListener('submit', event => {
 
   const message = buildMessage();
 
-  const confirmed = confirm(
-    'Confira o resumo do pedido na página. Deseja abrir o WhatsApp para enviar sua encomenda?'
-  );
+  const whatsappUrl =
+    'https://wa.me/' + WHATSAPP + '?text=' +
+    encodeURIComponent(message);
 
-  if (confirmed) {
-    const whatsappUrl =
-      `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
-
-    // Abre o WhatsApp na mesma aba para evitar bloqueio de pop-up.
-    window.location.href = whatsappUrl;
-  }
+  window.location.assign(whatsappUrl);
 });
 
 updateTotal();
