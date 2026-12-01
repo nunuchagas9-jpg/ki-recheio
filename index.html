@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#17100e">
 <meta name="description" content="Monte sua encomenda de salgadinhos fritos na hora com a KI-RECHEIO.">
 <title>KI-RECHEIO | Encomenda de salgadinhos</title>
 
@@ -13,20 +13,27 @@
 
 :root {
   font-family:'DM Sans',sans-serif;
-  color:#f7f3e9;
-  background:#101010;
+  color:#fff5e9;
+  background:#17100e;
   font-synthesis:none;
   text-rendering:optimizeLegibility;
-  --gold:#e9b83f;
-  --gold2:#ffda75;
-  --muted:#aaa49a;
+  --orange:#ff8a24;
+  --yellow:#ffd43b;
+  --red:#e94335;
+  --cream:#fff0d8;
+  --muted:#c2afa1;
+  --panel:#241714;
+  --line:#573126;
 }
 
 * {box-sizing:border-box}
 
 body {
   margin:0;
-  background:radial-gradient(ellipse at 50% -15%,#382813 0,transparent 38%),#101010;
+  background:
+    radial-gradient(ellipse at 50% -10%,#6b2818 0,transparent 42%),
+    radial-gradient(ellipse at 100% 40%,#35170f 0,transparent 35%),
+    #17100e;
 }
 
 a {color:inherit}
@@ -39,7 +46,7 @@ a {color:inherit}
   align-items:center;
   justify-content:space-between;
   gap:16px;
-  border-bottom:1px solid #342919;
+  border-bottom:1px solid #633522;
 }
 
 .brand-copy {
@@ -49,23 +56,26 @@ a {color:inherit}
   font-size:14px;
   font-weight:800;
   letter-spacing:1.5px;
+  color:var(--cream);
 }
 
 .brand-copy strong {
   font-size:30px;
   line-height:1.1;
   letter-spacing:2px;
-  color:var(--gold2);
+  color:var(--yellow);
 }
 
 .whats-link {
   font-size:15px;
   text-decoration:none;
-  border:1px solid #66502a;
+  border:1px solid #299b58;
   border-radius:30px;
-  padding:10px 15px;
-  color:var(--gold2);
+  padding:11px 16px;
+  color:#fff;
+  background:#167a42;
   white-space:nowrap;
+  font-weight:700;
 }
 
 main {
@@ -80,9 +90,9 @@ main {
 }
 
 .eyebrow {
-  color:var(--gold);
+  color:var(--yellow);
   letter-spacing:3px;
-  font-size:13px;
+  font-size:14px;
   font-weight:800;
 }
 
@@ -92,15 +102,16 @@ main {
   margin:12px 0;
   font-weight:800;
   letter-spacing:-2px;
+  color:#fff5e9;
 }
 
 .hero h1 em {
   font-family:'Playfair Display',serif;
-  color:var(--gold2);
+  color:var(--orange);
 }
 
 .hero-sub {
-  color:#c5beb2;
+  color:#e6cbbb;
   font-size:18px;
 }
 
@@ -114,19 +125,20 @@ main {
 
 .hero-tags span {
   font-size:14px;
-  color:var(--gold2);
-  border:1px solid #514024;
+  color:var(--yellow);
+  border:1px solid #8d4825;
   border-radius:20px;
-  padding:8px 13px;
+  padding:9px 14px;
+  background:#321b13;
 }
 
 .panel {
-  background:linear-gradient(145deg,#1d1b18,#171717);
-  border:1px solid #443723;
+  background:linear-gradient(145deg,#321d17,#211512);
+  border:1px solid #75402b;
   border-radius:17px;
   padding:22px;
   margin:16px 0;
-  box-shadow:0 12px 35px #0005;
+  box-shadow:0 12px 35px #0007;
 }
 
 .section-heading {
@@ -139,18 +151,20 @@ main {
 .section-heading>span {
   font-size:14px;
   font-weight:800;
-  color:#17120a;
-  background:var(--gold);
-  width:36px;
-  height:36px;
-  border-radius:9px;
+  color:#21100b;
+  background:linear-gradient(135deg,var(--yellow),var(--orange));
+  width:38px;
+  height:38px;
+  border-radius:10px;
   display:grid;
   place-items:center;
+  flex-shrink:0;
 }
 
 .section-heading h2 {
   font-size:24px;
   margin:0 0 3px;
+  color:var(--yellow);
 }
 
 .section-heading p {
@@ -160,19 +174,20 @@ main {
 }
 
 .notice {
-  background:#2a2419;
-  border:1px solid #594522;
-  color:#f1d58e;
-  border-radius:9px;
+  background:#51251b;
+  border:1px solid #b34d29;
+  color:#ffe2a1;
+  border-radius:10px;
   padding:13px;
   font-size:15px;
   margin-bottom:13px;
+  line-height:1.5;
 }
 
 .flavors {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:8px;
+  gap:9px;
 }
 
 .flavor-row {
@@ -180,16 +195,17 @@ main {
   align-items:center;
   gap:9px;
   min-width:0;
-  background:#111;
-  border:1px solid #302a20;
+  background:#1a100e;
+  border:1px solid #573126;
   border-radius:10px;
   padding:11px;
 }
 
 .flavor-name {
   font-size:17px;
-  font-weight:600;
+  font-weight:700;
   flex:1;
+  color:#fff0df;
 }
 
 .qty-control {
@@ -201,20 +217,21 @@ main {
 .qty-control button {
   width:36px;
   height:38px;
-  border:1px solid #5b4828;
-  background:#292216;
-  color:var(--gold2);
+  border:1px solid #d66a24;
+  background:linear-gradient(145deg,#a93623,#e66b22);
+  color:#fff;
   border-radius:7px;
   font-size:23px;
+  font-weight:800;
   cursor:pointer;
 }
 
 .qty-control input {
   width:48px;
   text-align:center;
-  background:#25221d;
-  border:1px solid #4b402d;
-  color:white;
+  background:#30201a;
+  border:1px solid #87502f;
+  color:#fff;
   border-radius:6px;
   padding:8px 0;
   font-weight:700;
@@ -228,9 +245,9 @@ main {
 
 .quantity-summary {
   margin-top:16px;
-  padding:14px 16px;
-  border:1px solid #5a4625;
-  background:#241e14;
+  padding:15px 16px;
+  border:1px solid #d46b24;
+  background:linear-gradient(120deg,#51251b,#352015);
   border-radius:12px;
   display:flex;
   justify-content:space-between;
@@ -241,24 +258,46 @@ main {
 .quantity-summary div {
   display:flex;
   flex-direction:column;
-  gap:2px;
+  gap:3px;
 }
 
 .quantity-summary small {
   font-size:12px;
   letter-spacing:1px;
-  color:#c6ae76;
+  color:#ffd78a;
 }
 
 .quantity-summary strong {
   font-size:34px;
-  color:var(--gold2);
+  color:var(--yellow);
 }
 
 .quantity-summary p {
   font-size:14px;
-  color:#d7c7a2;
+  color:#ffe2c6;
   text-align:right;
+}
+
+.price-display {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:12px;
+  padding:14px 16px;
+  background:#261b10;
+  border:1px solid #a66b22;
+  border-radius:12px;
+}
+
+.price-display span {
+  font-size:15px;
+  color:#ffe4b5;
+}
+
+.price-display strong {
+  color:var(--yellow);
+  font-size:25px;
 }
 
 .price-note,.helper {
@@ -279,7 +318,7 @@ main {
 
 label {
   font-size:15px;
-  color:#e8dfcf;
+  color:#ffebd9;
   font-weight:600;
 }
 
@@ -289,8 +328,8 @@ input,select,textarea {font:inherit}
   display:block;
   width:100%;
   margin-top:7px;
-  background:#101010;
-  border:1px solid #494034;
+  background:#170f0d;
+  border:1px solid #704432;
   border-radius:8px;
   color:#fff;
   padding:14px;
@@ -299,7 +338,8 @@ input,select,textarea {font:inherit}
 }
 
 .fields input:focus,.fields select:focus,textarea:focus {
-  border-color:var(--gold);
+  border-color:var(--yellow);
+  box-shadow:0 0 0 2px #ffd43b22;
 }
 
 input[type=date],input[type=time] {color-scheme:dark}
@@ -324,16 +364,18 @@ input[type=date],input[type=time] {color-scheme:dark}
   display:block;
   text-align:center;
   padding:15px 10px;
-  border:1px solid #4b4030;
+  border:1px solid #704432;
   border-radius:10px;
-  background:#121212;
+  background:#1a100e;
   font-size:16px;
+  color:#ffe8d4;
 }
 
 .choice input:checked+span {
-  border-color:var(--gold);
-  background:#302615;
-  color:var(--gold2);
+  border-color:var(--yellow);
+  background:#593019;
+  color:var(--yellow);
+  box-shadow:inset 0 0 0 1px var(--yellow);
 }
 
 .choice b {margin-left:5px}
@@ -351,15 +393,18 @@ input[type=date],input[type=time] {color-scheme:dark}
 
 .hidden {display:none!important}
 
-.confirm-panel {border-color:#715626}
+.confirm-panel {
+  border-color:#b85b2b;
+  background:linear-gradient(145deg,#382017,#211512);
+}
 
 .review {
-  background:#111;
-  border:1px solid #393127;
+  background:#180f0d;
+  border:1px solid #704432;
   border-radius:10px;
   padding:14px;
   font-size:15px;
-  color:#e9e0d1;
+  color:#ffead8;
 }
 
 .review-row {
@@ -367,11 +412,11 @@ input[type=date],input[type=time] {color-scheme:dark}
   justify-content:space-between;
   gap:12px;
   padding:9px 0;
-  border-bottom:1px solid #302b23;
+  border-bottom:1px solid #493026;
   font-size:15px;
 }
 
-.review-row span {color:#aaa}
+.review-row span {color:#c9a995}
 
 .review-row b {text-align:right}
 
@@ -387,12 +432,28 @@ input[type=date],input[type=time] {color-scheme:dark}
 }
 
 .review-total {
-  border-top:1px solid #514125;
+  border-top:1px solid #a45c28;
   padding-top:12px;
   display:flex;
   justify-content:space-between;
-  color:var(--gold2);
+  color:var(--yellow);
   font-weight:800;
+}
+
+.review-price {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid #704432;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:#ffe6c6;
+  font-weight:700;
+}
+
+.review-price strong {
+  color:var(--yellow);
+  font-size:20px;
 }
 
 .primary {
@@ -401,12 +462,12 @@ input[type=date],input[type=time] {color-scheme:dark}
   border-radius:10px;
   margin-top:17px;
   padding:18px;
-  background:linear-gradient(110deg,#d6a32e,#ffda75);
-  color:#17120a;
+  background:linear-gradient(110deg,#e94335,#ff8a24,#ffd43b);
+  color:#24100a;
   font-weight:800;
   font-size:17px;
   cursor:pointer;
-  box-shadow:0 6px 20px #d7a63224;
+  box-shadow:0 6px 20px #e9433533;
 }
 
 .primary span {
@@ -416,7 +477,7 @@ input[type=date],input[type=time] {color-scheme:dark}
 
 .confirm-warning {
   text-align:center;
-  color:#e8c976;
+  color:#ffd78a;
   font-size:14px;
   line-height:1.5;
   margin:13px 0 0;
@@ -424,31 +485,32 @@ input[type=date],input[type=time] {color-scheme:dark}
 
 footer {
   text-align:center;
-  border-top:1px solid #352a1b;
+  border-top:1px solid #633522;
   padding:27px 18px 35px;
-  color:#aaa;
+  color:#c9afa0;
   font-size:14px;
   line-height:1.7;
 }
 
 footer strong {
-  font-size:21px;
-  color:var(--gold2);
+  font-size:23px;
+  color:var(--yellow);
   letter-spacing:2px;
 }
 
 footer p {margin:5px}
 
 footer a {
-  color:var(--gold2);
+  color:#75e39b;
   text-decoration:none;
+  font-weight:700;
 }
 
 footer small {
   display:block;
   max-width:600px;
   margin:10px auto 0;
-  color:#aaa;
+  color:#ad9588;
   font-size:13px;
 }
 
@@ -467,6 +529,7 @@ footer small {
   .quantity-summary {align-items:flex-start}
   .quantity-summary p {max-width:52%}
   .section-heading h2 {font-size:21px}
+  .price-display strong {font-size:22px}
 }
 </style>
 </head>
@@ -476,6 +539,7 @@ footer small {
 
 <script>
 const WHATSAPP = '5537998574472';
+const PRICE_PER_HUNDRED = 95;
 
 const flavors = [
   ['Pastel de queijo'],
@@ -490,12 +554,17 @@ const flavors = [
   ['Bolinha de queijo com milho']
 ];
 
+const money = value => value.toLocaleString('pt-BR', {
+  style:'currency',
+  currency:'BRL'
+});
+
 const app = document.querySelector('#app');
 const today = new Date();
 
-const localDate = (d) => {
+const localDate = d => {
   const copy = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
-  return copy.toISOString().slice(0, 10);
+  return copy.toISOString().slice(0,10);
 };
 
 const maxDate = new Date(today);
@@ -544,8 +613,13 @@ app.innerHTML = `
     <p id="quantity-help">Escolha as quantidades em grupos de 10.</p>
   </div>
 
+  <div class="price-display">
+    <span>Valor do pedido</span>
+    <strong id="price-total">R$ 0,00</strong>
+  </div>
+
   <p class="price-note">
-    O valor será informado e confirmado pela loja no WhatsApp. Acima de 300 unidades, faça sua encomenda diretamente por ligação ou WhatsApp.
+    Cento por R$ 95,00. O valor é calculado conforme a quantidade escolhida. Acima de 300 unidades, faça sua encomenda diretamente por ligação ou WhatsApp.
   </p>
 </section>
 
@@ -728,6 +802,15 @@ flavorsEl.innerHTML = flavors.map(([name], i) => `
 const quantityInputs = [...document.querySelectorAll('.qty-control input')];
 const totalEl = document.querySelector('#total-count');
 const helpEl = document.querySelector('#quantity-help');
+const priceEl = document.querySelector('#price-total');
+
+function getTotal() {
+  return quantityInputs.reduce((sum, input) => sum + (Number(input.value) || 0), 0);
+}
+
+function getPrice() {
+  return getTotal() / 100 * PRICE_PER_HUNDRED;
+}
 
 function selectedFlavors() {
   return quantityInputs.map((input, i) => ({
@@ -737,9 +820,10 @@ function selectedFlavors() {
 }
 
 function updateTotal() {
-  const total = quantityInputs.reduce((sum, input) => sum + (Number(input.value) || 0), 0);
+  const total = getTotal();
 
   totalEl.textContent = total;
+  priceEl.textContent = money(getPrice());
 
   if (total === 0) {
     helpEl.textContent = 'Escolha as quantidades em grupos de 10.';
@@ -827,6 +911,8 @@ const dateText = raw => raw ? raw.split('-').reverse().join('/') : '';
 function buildMessage() {
   const chosen = selectedFlavors();
   const fulfillment = value('fulfillment');
+  const total = getTotal();
+  const price = money(getPrice());
 
   const lines = [
     '*NOVA ENCOMENDA – KI-RECHEIO*',
@@ -838,7 +924,8 @@ function buildMessage() {
     '',
     '*SABORES E QUANTIDADES*',
     ...chosen.map(x => `• ${x.name}: ${x.qty} unidades`),
-    `*TOTAL: ${quantityInputs.reduce((s,x)=>s+(Number(x.value)||0),0)} unidades*`,
+    `*TOTAL: ${total} unidades*`,
+    `*VALOR DOS SALGADOS: ${price}*`,
     '',
     `*Recebimento:* ${fulfillment}`
   ];
@@ -885,7 +972,7 @@ function escapeHtml(s) {
 
 function showReview() {
   const chosen = selectedFlavors();
-  const total = quantityInputs.reduce((s,x)=>s+(Number(x.value)||0),0);
+  const total = getTotal();
   const fulfillment = value('fulfillment');
 
   review.innerHTML = `
@@ -920,9 +1007,9 @@ function showReview() {
       <strong>${total}</strong>
     </div>
 
-    <div class="review-row">
+    <div class="review-price">
       <span>Valor dos salgados</span>
-      <b>A confirmar pela loja</b>
+      <strong>${money(getPrice())}</strong>
     </div>
 
     ${fulfillment === 'Entrega' ? '<p class="helper">Taxa de entrega combinada pelo WhatsApp.</p>' : ''}
@@ -932,7 +1019,7 @@ function showReview() {
 form.addEventListener('submit', e => {
   e.preventDefault();
 
-  const total = quantityInputs.reduce((s,x)=>s+(Number(x.value)||0),0);
+  const total = getTotal();
   const chosen = selectedFlavors();
 
   if (total < 100 || total > 300 || total % 100 !== 0) {
@@ -969,6 +1056,8 @@ form.addEventListener('submit', e => {
     );
   }
 });
+
+updateTotal();
 </script>
 </body>
 </html>
