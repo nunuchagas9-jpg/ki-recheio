@@ -125,7 +125,7 @@ app.innerHTML=`
 <small>PASTELARIA E LANCHONETE</small>
 <strong>KI-<span>RECHEIO</span></strong>
 </div>
-<a class="whats-link" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">☎ Fale conosco</a>
+<a class="whats-link" href="https://api.whatsapp.com/send?phone=${WHATSAPP}" rel="noopener">☎ Fale conosco</a>
 </div>
 </header>
 
@@ -279,7 +279,7 @@ app.innerHTML=`
 <p>Pastelaria e Lanchonete</p>
 <p>Avenida Paraná, 398 · Catalão · Divinópolis – MG</p>
 <p>Segunda a sexta: 6h às 18h30 · Sábado: 6h às 13h</p>
-<p><a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">(37) 99857-4472 · WhatsApp</a></p>
+<p><a href="https://api.whatsapp.com/send?phone=${WHATSAPP}" rel="noopener">(37) 99857-4472 · WhatsApp</a></p>
 <small>Alterações e cancelamentos somente por ligação ou contato direto pelo WhatsApp.</small>
 <small>Seus dados são usados para montar a mensagem do pedido. O catálogo não mantém cadastro nem histórico de pedidos.</small>
 </footer>
@@ -316,10 +316,15 @@ function selectedFlavors(){
   })).filter(item=>item.qty>0);
 }
 
-/* Leitura compatível com campos individuais e grupos de opções */
+/* Leitura segura de campos e grupos de opções */
 function value(name){
   const field=form.elements.namedItem(name);
   if(!field)return '';
+
+  if(typeof RadioNodeList!=='undefined' && field instanceof RadioNodeList){
+    return String(field.value||'').trim();
+  }
+
   return String(field.value||'').trim();
 }
 
@@ -493,7 +498,7 @@ function buildMessage(){
   return lines.join('\n');
 }
 
-/* ENVIO COMPATÍVEL COM CELULARES */
+/* ENVIO PARA IPHONE E ANDROID */
 function sendOrder(){
 
   const total=getTotal();
@@ -533,19 +538,15 @@ function sendOrder(){
 
   const message=buildMessage();
 
-  const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message);
+  const url='https://api.whatsapp.com/send?phone='+
+    WHATSAPP+'&text='+encodeURIComponent(message);
 
   /*
-    Abre o WhatsApp em outra aba.
-    Se o navegador bloquear a abertura,
-    tenta navegar na própria página.
+    Usa a própria página para abrir o WhatsApp.
+    Não abre pop-up, evitando bloqueios comuns no Safari
+    e mantendo compatibilidade com navegadores Android.
   */
-
-  const newWindow=window.open(url,'_blank');
-
-  if(!newWindow){
-    window.location.href=url;
-  }
+  window.location.href=url;
 }
 
 document.getElementById('send-order').addEventListener('click',sendOrder);
