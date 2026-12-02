@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
 <title>KI-RECHEIO | Pastelaria e Lanchonete</title>
+
 <style>
 *{box-sizing:border-box}
 :root{--red:#e5232e;--yellow:#ffc928;--gray:#c5c5c5}
@@ -68,16 +69,21 @@ input[type=date],input[type=time]{color-scheme:dark}
 footer{background:#151515;border-top:2px solid var(--red);text-align:center;padding:25px 15px;font-size:13px;line-height:1.7}
 footer strong{color:var(--yellow);font-size:30px}
 footer a{color:var(--yellow);font-weight:bold}
+
 @media(max-width:620px){
-.top{padding:14px}.brand strong{font-size:30px}.brand small{font-size:9px}
+.top{padding:14px}
+.brand strong{font-size:30px}
+.brand small{font-size:9px}
 .whats-link{font-size:12px;padding:10px}
 .flavors,.fields.two{grid-template-columns:1fr}
 .panel{padding:16px 12px}
 }
 </style>
 </head>
+
 <body>
 <div id="app"></div>
+
 <script>
 'use strict';
 
@@ -85,13 +91,21 @@ const WHATSAPP='5537998574472';
 const PRICE_PER_HUNDRED=95;
 
 const flavors=[
-'Pastel de queijo','Pastel de presunto','Pastel de carne',
-'Pastel de frango','Coxinha','Empadinha','Quibe',
-'Bolinha de queijo','Bolinha de presunto','Bolinha de queijo com milho'
+'Pastel de queijo',
+'Pastel de presunto',
+'Pastel de carne',
+'Pastel de frango',
+'Coxinha',
+'Empadinha',
+'Quibe',
+'Bolinha de queijo',
+'Bolinha de presunto',
+'Bolinha de queijo com milho'
 ];
 
 const money=value=>value.toLocaleString('pt-BR',{
-  style:'currency',currency:'BRL'
+  style:'currency',
+  currency:'BRL'
 });
 
 const app=document.getElementById('app');
@@ -105,10 +119,16 @@ const localDate=date=>{
 };
 
 app.innerHTML=`
-<header class="top"><div class="top-inner">
-<div class="brand"><small>PASTELARIA E LANCHONETE</small><strong>KI-<span>RECHEIO</span></strong></div>
+<header class="top">
+<div class="top-inner">
+<div class="brand">
+<small>PASTELARIA E LANCHONETE</small>
+<strong>KI-<span>RECHEIO</span></strong>
+</div>
 <a class="whats-link" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">☎ Fale conosco</a>
-</div></header>
+</div>
+</header>
+
 <main>
 <section class="hero">
 <span class="hero-label">ENCOMENDAS</span>
@@ -118,66 +138,139 @@ app.innerHTML=`
 </section>
 
 <section class="panel">
-<div class="section-heading"><span class="section-number">01</span><div><h2>Escolha os sabores</h2><p>Você pode misturar todos os sabores.</p></div></div>
+<div class="section-heading">
+<span class="section-number">01</span>
+<div><h2>Escolha os sabores</h2><p>Você pode misturar todos os sabores.</p></div>
+</div>
+
 <div class="notice">Pedido mínimo de 100 unidades. Mínimo de 10 unidades por sabor. Pelo catálogo, até 300 unidades.</div>
 <div id="flavors" class="flavors"></div>
-<div class="quantity-summary"><div><small>TOTAL DE SALGADINHOS</small><strong id="total-count">0</strong></div><p id="quantity-help">Escolha as quantidades em grupos de 10.</p></div>
-<div class="price-display"><span>Valor dos salgados</span><strong id="price-total">R$ 0,00</strong></div>
+
+<div class="quantity-summary">
+<div><small>TOTAL DE SALGADINHOS</small><strong id="total-count">0</strong></div>
+<p id="quantity-help">Escolha as quantidades em grupos de 10.</p>
+</div>
+
+<div class="price-display">
+<span>Valor dos salgados</span>
+<strong id="price-total">R$ 0,00</strong>
+</div>
+
 <p class="price-note">R$ 95,00 por cento. A taxa de entrega, quando houver, será combinada pelo WhatsApp. Para pedidos acima de 300 unidades, entre em contato diretamente com a loja.</p>
 </section>
 
 <form id="order-form" novalidate>
+
 <section class="panel">
-<div class="section-heading"><span class="section-number">02</span><div><h2>Seus dados</h2><p>Informe seus dados para a encomenda.</p></div></div>
-<div class="fields two">
-<label>Nome do cliente *<input name="name" required placeholder="Seu nome completo"></label>
-<label>Telefone / WhatsApp *<input name="phone" required inputmode="tel" placeholder="(37) 99999-9999"></label>
-<label>Data da encomenda *<input name="date" type="date" required min="${localDate(today)}" max="${localDate(maxDate)}"></label>
-<label>Horário desejado *<input name="time" type="time" required></label>
+<div class="section-heading">
+<span class="section-number">02</span>
+<div><h2>Seus dados</h2><p>Informe seus dados para a encomenda.</p></div>
 </div>
+
+<div class="fields two">
+<label>Nome do cliente *
+<input name="name" required placeholder="Seu nome completo">
+</label>
+
+<label>Telefone / WhatsApp *
+<input name="phone" required inputmode="tel" placeholder="(37) 99999-9999">
+</label>
+
+<label>Data da encomenda *
+<input name="date" type="date" required min="${localDate(today)}" max="${localDate(maxDate)}">
+</label>
+
+<label>Horário desejado *
+<input name="time" type="time" required>
+</label>
+</div>
+
 <p class="helper">Agendamento para hoje ou para os próximos 3 dias, sujeito à disponibilidade da loja.</p>
 </section>
 
 <section class="panel">
-<div class="section-heading"><span class="section-number">03</span><div><h2>Entrega ou retirada?</h2><p>Escolha como deseja receber.</p></div></div>
+<div class="section-heading">
+<span class="section-number">03</span>
+<div><h2>Entrega ou retirada?</h2><p>Escolha como deseja receber.</p></div>
+</div>
+
 <div class="choice-row">
 <label class="choice"><input type="radio" name="fulfillment" value="Entrega" required><span>Entrega</span></label>
 <label class="choice"><input type="radio" name="fulfillment" value="Retirada no local" required><span>Retirada no local</span></label>
 </div>
+
 <div id="address-fields" class="fields two hidden">
-<label>CEP *<input name="cep" placeholder="00000-000"></label>
-<label>Bairro *<input name="neighborhood" placeholder="Seu bairro"></label>
-<label>Rua / Avenida *<input name="street" placeholder="Nome da rua"></label>
-<label>Número *<input name="number" placeholder="Número"></label>
-<label class="full">Complemento<input name="complement" placeholder="Apartamento, casa, bloco..."></label>
-<label class="full">Ponto de referência<input name="reference" placeholder="Perto de..."></label>
+<label>CEP *
+<input name="cep" placeholder="00000-000">
+</label>
+<label>Bairro *
+<input name="neighborhood" placeholder="Seu bairro">
+</label>
+<label>Rua / Avenida *
+<input name="street" placeholder="Nome da rua">
+</label>
+<label>Número *
+<input name="number" placeholder="Número">
+</label>
+<label class="full">Complemento
+<input name="complement" placeholder="Apartamento, casa, bloco...">
+</label>
+<label class="full">Ponto de referência
+<input name="reference" placeholder="Perto de...">
+</label>
 </div>
+
 <p class="helper">A taxa de entrega será informada pela loja no WhatsApp.</p>
 </section>
 
 <section class="panel">
-<div class="section-heading"><span class="section-number">04</span><div><h2>Pagamento</h2><p>Escolha a forma de pagamento.</p></div></div>
+<div class="section-heading">
+<span class="section-number">04</span>
+<div><h2>Pagamento</h2><p>Escolha a forma de pagamento.</p></div>
+</div>
+
 <div class="fields two">
 <label>Forma de pagamento *
 <select name="payment" required>
-<option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option>
-</select></label>
-<div id="change-box" class="hidden"><label>Precisa de troco? *</label>
+<option value="">Selecione</option>
+<option>Pix</option>
+<option>Dinheiro</option>
+<option>Cartão de crédito</option>
+<option>Cartão de débito</option>
+</select>
+</label>
+
+<div id="change-box" class="hidden">
+<label>Precisa de troco? *</label>
 <div class="choice-row compact">
 <label class="choice"><input type="radio" name="change" value="Não"><span>Não</span></label>
 <label class="choice"><input type="radio" name="change" value="Sim"><span>Sim</span></label>
-</div></div>
-<label id="change-amount-box" class="hidden">Troco para quanto? *<input name="changeAmount" placeholder="Ex.: R$ 100,00"></label>
 </div>
-<label class="observations">Observações<textarea name="notes" rows="3" placeholder="Alguma informação para a loja?"></textarea></label>
+</div>
+
+<label id="change-amount-box" class="hidden">Troco para quanto? *
+<input name="changeAmount" placeholder="Ex.: R$ 100,00">
+</label>
+</div>
+
+<label class="observations">Observações
+<textarea name="notes" rows="3" placeholder="Alguma informação para a loja?"></textarea>
+</label>
 </section>
 
 <section class="panel">
-<div class="section-heading"><span class="section-number">05</span><div><h2>Resumo do pedido</h2><p>Confira tudo antes de enviar.</p></div></div>
+<div class="section-heading">
+<span class="section-number">05</span>
+<div><h2>Resumo do pedido</h2><p>Confira tudo antes de enviar.</p></div>
+</div>
+
 <div id="review" class="review">Escolha os sabores e preencha seus dados para montar o resumo.</div>
+
 <button class="primary" type="button" id="send-order">Enviar pedido pelo WhatsApp</button>
+
 <p class="confirm-warning">Seu pedido só será confirmado depois que a loja responder pelo WhatsApp.</p>
 </section>
+
 </form>
 </main>
 
@@ -202,7 +295,9 @@ flavorsEl.innerHTML=flavors.map((name,i)=>`
 <button type="button" data-change="-10" data-index="${i}" aria-label="Diminuir ${name}">−</button>
 <input type="number" min="0" max="300" step="10" value="0" data-index="${i}" aria-label="Quantidade de ${name}">
 <button type="button" data-change="10" data-index="${i}" aria-label="Aumentar ${name}">+</button>
-</div></div>`).join('');
+</div>
+</div>
+`).join('');
 
 const quantityInputs=[...document.querySelectorAll('.qty-control input')];
 
@@ -216,23 +311,26 @@ function getPrice(){
 
 function selectedFlavors(){
   return quantityInputs.map((input,i)=>({
-    name:flavors[i],qty:Number(input.value)||0
+    name:flavors[i],
+    qty:Number(input.value)||0
   })).filter(item=>item.qty>0);
 }
 
+/* Leitura compatível com campos individuais e grupos de opções */
 function value(name){
   const field=form.elements.namedItem(name);
   if(!field)return '';
-  if(field instanceof RadioNodeList)return field.value.trim();
   return String(field.value||'').trim();
 }
 
 function updateTotal(){
   const total=getTotal();
+
   document.getElementById('total-count').textContent=total;
   document.getElementById('price-total').textContent=money(getPrice());
 
   const help=document.getElementById('quantity-help');
+
   if(total===0)help.textContent='Escolha as quantidades em grupos de 10.';
   else if(total<100)help.textContent=`Faltam ${100-total} unidades para o mínimo.`;
   else if(total>300)help.textContent='Acima de 300, fale diretamente com a loja.';
@@ -251,8 +349,16 @@ function updateReview(){
 
   review.innerHTML=`
     <div><strong>${total} unidades</strong></div>
-    ${chosen.map(item=>`<div class="review-row"><span>${item.name}</span><strong>${item.qty}</strong></div>`).join('')}
-    <div class="review-price"><span>Valor dos salgados</span><strong>${money(getPrice())}</strong></div>
+    ${chosen.map(item=>`
+      <div class="review-row">
+        <span>${item.name}</span>
+        <strong>${item.qty}</strong>
+      </div>
+    `).join('')}
+    <div class="review-price">
+      <span>Valor dos salgados</span>
+      <strong>${money(getPrice())}</strong>
+    </div>
   `;
 }
 
@@ -267,8 +373,14 @@ quantityInputs.forEach(input=>input.addEventListener('input',()=>{
 flavorsEl.addEventListener('click',event=>{
   const button=event.target.closest('button[data-change]');
   if(!button)return;
+
   const input=quantityInputs[Number(button.dataset.index)];
-  input.value=Math.max(0,Math.min(300,(Number(input.value)||0)+Number(button.dataset.change)));
+
+  input.value=Math.max(
+    0,
+    Math.min(300,(Number(input.value)||0)+Number(button.dataset.change))
+  );
+
   updateTotal();
   updateReview();
 });
@@ -279,7 +391,9 @@ const addressNames=['cep','neighborhood','street','number'];
 document.querySelectorAll('[name="fulfillment"]').forEach(radio=>{
   radio.addEventListener('change',()=>{
     const delivery=value('fulfillment')==='Entrega';
+
     addressFields.classList.toggle('hidden',!delivery);
+
     addressNames.forEach(name=>{
       form.elements.namedItem(name).required=delivery;
     });
@@ -292,13 +406,19 @@ const changeAmountBox=document.getElementById('change-amount-box');
 
 payment.addEventListener('change',()=>{
   const cash=payment.value==='Dinheiro';
+
   changeBox.classList.toggle('hidden',!cash);
-  document.querySelectorAll('[name="change"]').forEach(r=>r.required=cash);
+
+  document.querySelectorAll('[name="change"]').forEach(r=>{
+    r.required=cash;
+  });
 
   if(!cash){
     document.querySelectorAll('[name="change"]').forEach(r=>r.checked=false);
+
     form.elements.namedItem('changeAmount').value='';
     form.elements.namedItem('changeAmount').required=false;
+
     changeAmountBox.classList.add('hidden');
   }
 });
@@ -306,9 +426,14 @@ payment.addEventListener('change',()=>{
 document.querySelectorAll('[name="change"]').forEach(radio=>{
   radio.addEventListener('change',()=>{
     const needChange=value('change')==='Sim';
+
     changeAmountBox.classList.toggle('hidden',!needChange);
+
     form.elements.namedItem('changeAmount').required=needChange;
-    if(!needChange)form.elements.namedItem('changeAmount').value='';
+
+    if(!needChange){
+      form.elements.namedItem('changeAmount').value='';
+    }
   });
 });
 
@@ -322,15 +447,19 @@ function buildMessage(){
   const fulfillment=value('fulfillment');
 
   const lines=[
-    '*NOVA ENCOMENDA – KI-RECHEIO*','',
+    '*NOVA ENCOMENDA – KI-RECHEIO*',
+    '',
     `*Cliente:* ${value('name')}`,
     `*Telefone:* ${value('phone')}`,
     `*Data:* ${dateText(value('date'))}`,
-    `*Horário:* ${value('time')}`,'',
+    `*Horário:* ${value('time')}`,
+    '',
     '*SABORES E QUANTIDADES*',
-    ...chosen.map(item=>`• ${item.name}: ${item.qty} unidades`),'',
+    ...chosen.map(item=>`• ${item.name}: ${item.qty} unidades`),
+    '',
     `*TOTAL: ${total} unidades*`,
-    `*VALOR DOS SALGADOS: ${money(getPrice())}*`,'',
+    `*VALOR DOS SALGADOS: ${money(getPrice())}*`,
+    '',
     `*Recebimento:* ${fulfillment}`
   ];
 
@@ -349,6 +478,7 @@ function buildMessage(){
 
   if(value('payment')==='Dinheiro'){
     lines.push(`*Precisa de troco:* ${value('change')}`);
+
     if(value('change')==='Sim'){
       lines.push(`*Troco para:* ${value('changeAmount')}`);
     }
@@ -363,7 +493,9 @@ function buildMessage(){
   return lines.join('\n');
 }
 
+/* ENVIO COMPATÍVEL COM CELULARES */
 function sendOrder(){
+
   const total=getTotal();
   const chosen=selectedFlavors();
 
@@ -379,7 +511,11 @@ function sendOrder(){
   }
 
   if(!form.checkValidity()){
-    form.reportValidity();
+    if(typeof form.reportValidity==='function'){
+      form.reportValidity();
+    }else{
+      alert('Confira e preencha todos os campos obrigatórios.');
+    }
     return;
   }
 
@@ -388,22 +524,35 @@ function sendOrder(){
     return;
   }
 
-  if(value('payment')==='Dinheiro'&&value('change')==='Sim'&&!value('changeAmount')){
+  if(value('payment')==='Dinheiro'&&
+     value('change')==='Sim'&&
+     !value('changeAmount')){
     alert('Informe para quanto precisa de troco.');
     return;
   }
 
   const message=buildMessage();
+
   const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message);
 
-  // Navegação direta: evita bloqueio de nova janela no iPhone.
-  window.location.assign(url);
+  /*
+    Abre o WhatsApp em outra aba.
+    Se o navegador bloquear a abertura,
+    tenta navegar na própria página.
+  */
+
+  const newWindow=window.open(url,'_blank');
+
+  if(!newWindow){
+    window.location.href=url;
+  }
 }
 
 document.getElementById('send-order').addEventListener('click',sendOrder);
 
 updateTotal();
 updateReview();
+
 </script>
 </body>
 </html>
